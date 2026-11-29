@@ -1,0 +1,126 @@
+
+# ==========================================
+# 1. DATA PROCESSING AND ANALYSIS
+# ==========================================
+
+# pandas: Used for data manipulation, cleaning, filtering,
+# handling missing values, and working with structured datasets.
+pandas>=2.2,<3.0
+
+# numpy: Provides numerical computing, arrays, mathematical
+# operations, and efficient handling of numerical data.
+numpy>=1.26,<3.0
+
+
+# ==========================================
+# 2. DATA VISUALIZATION
+# ==========================================
+
+# matplotlib: Used to create static charts, graphs, plots,
+# and visual representations of property-related data.
+matplotlib>=3.8,<4.0
+
+# seaborn: Provides advanced statistical visualizations,
+# heatmaps, correlation matrices, and distribution plots.
+seaborn>=0.13,<1.0
+
+# plotly: Used to create interactive charts, graphs,
+# dashboards, and dynamic data visualizations.
+plotly>=5.20,<7.0
+
+
+# ==========================================
+# 3. MACHINE LEARNING AND MODEL UTILITIES
+# ==========================================
+
+# scikit-learn: Provides machine learning algorithms,
+# preprocessing, feature engineering, model training,
+# evaluation, and performance metrics.
+scikit-learn>=1.5,<2.0
+
+# joblib: Used to save and load trained machine learning
+# models and efficiently handle Python object serialization.
+joblib>=1.4,<2.0
+
+# scipy: Provides scientific computing, statistical functions,
+# optimization algorithms, and mathematical operations.
+scipy>=1.12,<2.0
+
+
+# ==========================================
+# 4. GRADIENT BOOSTING AND ENSEMBLE MODELS
+# ==========================================
+
+# xgboost: Implements optimized gradient boosting algorithms
+# for accurate predictions and structured/tabular datasets.
+xgboost>=2.0,<4.0
+
+# catboost: Provides gradient boosting algorithms with
+# strong support for categorical features and tabular data.
+catboost>=1.2,<2.0
+
+
+# ==========================================
+# 5. BACKEND DEVELOPMENT - FASTAPI
+# ==========================================
+
+# fastapi: Used to build high-performance REST APIs
+# for serving PropertyAI machine learning predictions.
+fastapi>=0.115,<1.0
+
+# uvicorn[standard]: ASGI server used to run the FastAPI
+# application and handle incoming HTTP requests.
+uvicorn[standard]>=0.30,<1.0
+
+# pydantic: Provides data validation, type checking,
+# request validation, and response serialization.
+pydantic>=2.8,<3.0
+
+# python-multipart: Enables handling of multipart form data
+# and file uploads through FastAPI endpoints.
+python-multipart>=0.0.9
+
+
+# ==========================================
+# 6. CONFIGURATION AND ENVIRONMENT MANAGEMENT
+# ==========================================
+
+# python-dotenv: Loads environment variables from a .env file
+# to manage configuration, API settings, and application secrets.
+python-dotenv>=1.0,<2.0
+
+
+# ==========================================
+# 7. LOGGING AND PROGRESS UTILITIES
+# ==========================================
+
+# tqdm: Displays progress bars for long-running operations,
+# such as data processing, model training, and batch predictions.
+tqdm>=4.66,<5.0
+
+
+# ==========================================
+# 8. TESTING AND API VALIDATION
+# ==========================================
+
+# pytest: Testing framework used to write and execute
+# automated unit tests and integration tests.
+pytest>=8.0,<10.0
+
+# httpx: HTTP client used for sending HTTP requests
+# and testing FastAPI endpoints and API responses.
+httpx>=0.27,<1.0
+
+
+# ==========================================
+# 9. JUPYTER NOTEBOOK ENVIRONMENT
+# ==========================================
+
+# jupyter: Provides an interactive notebook environment
+# for data exploration, experimentation, and model development.
+jupyter>=1.0,<2.0
+
+# ipykernel: Provides the Python kernel required to execute
+# Python code inside Jupyter notebooks.
+ipykernel>=6.29,<7.0
+

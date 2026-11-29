@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropertyAI — System Architecture &amp; Engineering Blueprint</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --teal: #14b8a6;
+      --blue: #38bdf8;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(20, 184, 166, 0.4);
+      color: #5eead4;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+    h1 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; }
+    header p { color: var(--muted); max-width: 780px; margin: 0.75rem auto 0; font-size: 1rem; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+    }
+    .kpi .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi .val { font-size: 1.55rem; font-weight: 800; margin-top: 0.25rem; color: #ffffff; }
+    .kpi .sub { font-size: 0.78rem; color: var(--teal); margin-top: 0.2rem; }
+
+    .section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+    .section-title { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .section-tag { font-size: 0.75rem; color: var(--muted); background: var(--card); padding: 0.25rem 0.65rem; border-radius: 8px; border: 1px solid var(--border); }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0.65rem;
+    }
+    .node {
+      flex: 1 1 155px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      position: relative;
+    }
+    .node-num {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 0.25rem;
+    }
+    .node h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; color: #fff; }
+    .node p { font-size: 0.78rem; color: var(--muted); }
+    .node code {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      border: 1px solid #334155;
+    }
+    .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 1.2rem;
+      padding: 0 0.1rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.5rem;
+    }
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .info-card h4 { font-size: 0.88rem; font-weight: 700; color: #e2e8f0; margin-bottom: 0.35rem; }
+    .info-card p { font-size: 0.78rem; color: var(--muted); }
+
+    @media (max-width: 768px) {
+      .arrow { transform: rotate(90deg); width: 100%; padding: 0.2rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">PSEB AI Bootcamp · End-to-End Architecture</div>
+      <h1>PropertyAI — System Architecture &amp; ML Engineering Blueprint</h1>
+      <p>Full-stack real estate search, explainable recommendation, and ML price valuation platform trained on 5,643 Zameen.com house records across Lahore and Karachi.</p>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Verified Dataset</div>
+        <div class="val">5,643 Houses</div>
+        <div class="sub">Lahore (3,067) · Karachi (2,576)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Leakage-Free Split</div>
+        <div class="val">4,521 / 1,122</div>
+        <div class="sub">0 duplicate-group overlap</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Buy Pipeline (Test)</div>
+        <div class="val">R² = 0.881</div>
+        <div class="sub">ExtraTrees · MedAE 58.6 Lakh</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Rent Pipeline (Test)</div>
+        <div class="val">R² = 0.784</div>
+        <div class="sub">ExtraTrees · MedAE 49.4K PKR</div>
+      </div>
+    </div>
+
+    <!-- 1. Data Engineering Workflow -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title"><span class="dot" style="background: var(--blue);"></span> 1. Data Engineering Workflow</div>
+        <span class="section-tag">Reproducible · Zero Target Leakage</span>
+      </div>
+      <div class="flow">
+        <div class="node">
+          <div class="node-num">Step 1</div>
+          <h3>Raw Dataset</h3>
+          <p>5,643 rows × 20 columns from Zameen.com (Nov 2026).</p>
+          <code>data/property_dataset_lahore_karachi.csv</code>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">Step 2</div>
+          <h3>Data Audit</h3>
+          <p>Verify missingness, 103 near-dups, 7 DHA city collisions, 272.25 sq.ft/marla.</p>
+          <code>src/data_audit.py</code>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">Step 3</div>
+          <h3>Cleaning</h3>
+          <p>Normalize casing, fallback missing neighbourhoods, group-aware 80/20 split.</p>
+          <code>src/preprocessing.py</code>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">Step 4</div>
+          <h3>EDA</h3>
+          <p>15 charts across 4 segments; log-scale &amp; outlier diagnostics.</p>
+          <code>src/eda.py</code>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">Step 5</div>
+          <h3>Feature Engineering</h3>
+          <p>Log area, room ratios, OOF hierarchical location target+freq encoding.</p>
+          <code>src/feature_engineering.py</code>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">Step 6</div>
+          <h3>Training Data</h3>
+          <p>4,521 train / 1,122 untouched test rows; 0 group overlap.</p>
+          <code>GroupShuffleSplit</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ML Workflow -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title"><span class="dot" style="background: var(--teal);"></span> 2. Machine Learning Workflow</div>
+        <span class="section-tag">log1p Target · Architecture A</span>
+      </div>
+      <div class="flow">
+        <div class="node">
+          <div class="node-num">Stage A</div>
+          <h3>Training Data</h3>
+          <p>Buy (2,880) &amp; Rent (1,641) separated cleanly to avoid 160x scale distortion.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">Stage B</div>
+          <h3>Model Experiments</h3>
+          <p>Benchmark 9 algorithms + Architectures A/B/C + Raw vs Log1p target.</p>
+          <code>src/train.py</code>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">Stage C</div>
+          <h3>Cross-Validation</h3>
+          <p>5-fold GroupKFold CV &amp; RandomizedSearchCV on training split only.</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">Stage D</div>
+          <h3>Evaluation</h3>
+          <p>MAE, RMSE, R², MedAE across 4 segments + unseen-location GroupKFold.</p>
+          <code>src/evaluate.py</code>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">Stage E</div>
+          <h3>Model Selection</h3>
+          <p>ExtraTrees selected strictly by lowest CV MAE (Buy &amp; Rent).</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">Stage F</div>
+          <h3>Saved ML Pipelines</h3>
+          <p>Full preprocessing + hierarchical encoder + regressor serialized.</p>
+          <code>models/*.joblib</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Deployment Workflow -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title"><span class="dot" style="background: var(--emerald);"></span> 3. Deployment &amp; Serving Workflow</div>
+        <span class="section-tag">Preloaded at Startup · Pydantic Validated</span>
+      </div>
+      <div class="flow">
+        <div class="node">
+          <div class="node-num">Artifact</div>
+          <h3>Saved Models &amp; Data</h3>
+          <p>Joblib pipelines, metadata JSON, and 5,643 cleaned listings loaded once on boot.</p>
+          <code>src/inference.py</code>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">API Layer</div>
+          <h3>FastAPI Backend</h3>
+          <p>REST endpoints: /health, /metadata, /locations, /search, /predict, /recommendations.</p>
+          <code>backend/main.py</code>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">UI Layer</div>
+          <h3>Tailwind Web App</h3>
+          <p>Responsive HTML5/CSS3/JS pages with dynamic dropdowns &amp; honest placeholders.</p>
+          <code>frontend/*.html</code>
+        </div>
+        <div class="arrow">→</div>
+        <div class="node">
+          <div class="node-num">User</div>
+          <h3>Customer</h3>
+          <p>Searches real houses by budget or estimates house price with comparable evidence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Customer Workflows A & B -->
+    <div class="two-col">
+      <section class="section">
+        <div class="section-head">
+          <div class="section-title"><span class="dot" style="background: var(--amber);"></span> Workflow A — Budget Search</div>
+          <span class="section-tag">POST /search</span>
+        </div>
+        <div class="flow">
+          <div class="node">
+            <h3>Customer Budget</h3>
+            <p>Purpose, City, Min/Max PKR, Location, Beds, Baths, Area.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">
+            <h3>Search API</h3>
+            <p>Pydantic range checks &amp; unit normalization.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">
+            <h3>Filtering &amp; Ranking</h3>
+            <p>Exact matches first; explainable score + near-match tolerance &amp; relaxation hints.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">
+            <h3>Property Results</h3>
+            <p>Real dataset cards with match reasons &amp; Zameen snapshot links.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="section-title"><span class="dot" style="background: var(--blue);"></span> Workflow B — AI Price Prediction</div>
+          <span class="section-tag">POST /predict</span>
+        </div>
+        <div class="flow">
+          <div class="node">
+            <h3>Property Details</h3>
+            <p>Purpose, City, Neighbourhood, Location, Beds, Baths, Area.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">
+            <h3>Prediction API</h3>
+            <p>Routes to Buy or Rent ExtraTrees pipeline; 503 if unavailable.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">
+            <h3>Estimate + Band</h3>
+            <p>PKR + Lakh/Crore + P50 empirical error band + limitations.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">
+            <h3>Comparable Listings</h3>
+            <p>Top 6 structurally similar real houses (area 35%, loc 30%, rooms 20%, price 15%).</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Engineering Safeguards -->
+    <section class="section">
+      <div class="section-head">
+        <div class="section-title"><span class="dot" style="background: var(--teal);"></span> Key Engineering Safeguards</div>
+      </div>
+      <div class="card-list">
+        <div class="info-card">
+          <h4>Zero Duplicate Leakage</h4>
+          <p>103 near-duplicate listings &amp; 1 duplicate URL grouped via <code>dedup_group_id</code> before splitting.</p>
+        </div>
+        <div class="info-card">
+          <h4>Unseen Location Fallback</h4>
+          <p>Smoothed hierarchy falls back cleanly from block → sub-location → neighbourhood → city prior.</p>
+        </div>
+        <div class="info-card">
+          <h4>Cross-City Disambiguation</h4>
+          <p>All location keys are prefixed by city to avoid Lahore vs. Karachi DHA Phase 1–8 collisions.</p>
+        </div>
+        <div class="info-card">
+          <h4>Honest Disclosures</h4>
+          <p>Every search &amp; prediction clearly states historical asking-price scope and non-appraisal status.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropertyAI — Intelligent Real Estate Search &amp; Price Prediction</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-teal-400 font-bold text-lg">P</span>
+        <div>
+          <span class="font-bold text-slate-900 tracking-tight text-lg">PropertyAI</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-medium px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Lahore &amp; Karachi</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="search.html" class="nav-link hover:text-slate-900">Find Properties</a>
+        <a href="predict.html" class="nav-link hover:text-slate-900">AI Price Predictor</a>
+      </div>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="search.html" class="px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">Browse Houses</a>
+        <a href="predict.html" class="px-4 py-2 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white transition-colors">Estimate Price</a>
+      </div>
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm">
+      <a href="index.html" class="block py-1.5 font-semibold text-teal-700">Home</a>
+      <a href="search.html" class="block py-1.5 text-slate-700">Find Properties</a>
+      <a href="predict.html" class="block py-1.5 text-slate-700">AI Price Predictor</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-slate-900 text-white py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-teal-500/15 text-teal-300 border border-teal-500/30 mb-5">
+          5,643 Verified Zameen.com House Records · Lahore &amp; Karachi
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Data-Driven Real Estate Search &amp; AI Price Valuation
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+          Search actual residential house listings within your budget or estimate fair asking prices in PKR (Lakh &amp; Crore) using trained ExtraTrees ML pipelines and comparable market evidence.
+        </p>
+
+        <!-- Quick Search Bar -->
+        <form id="hero-search-form" class="mt-8 bg-white rounded-2xl p-3 sm:p-4 shadow-xl text-slate-900">
+          <div class="flex items-center gap-2 mb-3 border-b border-slate-100 pb-3">
+            <button type="button" data-purpose="Buy" class="hero-purpose-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">Buy a House</button>
+            <button type="button" data-purpose="Rent" class="hero-purpose-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Rent a House</button>
+            <input type="hidden" id="hero-purpose" value="Buy" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">City</label>
+              <select id="hero-city" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Max Budget (PKR)</label>
+              <input id="hero-max-price" type="number" min="0" placeholder="e.g. 50000000" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Min Beds</label>
+              <select id="hero-beds" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="">Any</option>
+                <option value="2">2+ Beds</option>
+                <option value="3">3+ Beds</option>
+                <option value="4">4+ Beds</option>
+                <option value="5">5+ Beds</option>
+                <option value="6">6+ Beds</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition-colors">
+                Search Houses
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Price Prediction Intro Card -->
+      <div class="lg:col-span-5 bg-slate-800/70 border border-slate-700 rounded-2xl p-6 sm:p-8">
+        <div class="text-xs font-semibold uppercase tracking-wider text-teal-400">Feature B · ML Price Engine</div>
+        <h2 class="mt-2 text-2xl font-bold">Know What a House Should Cost Before You Negotiate</h2>
+        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+          Select Buy or Rent, city, neighbourhood, area (Marla or Sq. Ft.), bedrooms, and bathrooms. Our separate Buy &amp; Rent ExtraTrees pipelines generate an estimate with empirical error bands and real comparable listings.
+        </p>
+        <div class="mt-6 grid grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-900/70 border border-slate-700 rounded-xl p-3">
+            <div class="text-slate-400">Buy Pipeline R²</div>
+            <div class="mt-1 text-lg font-bold text-white" id="stat-buy-r2">0.881</div>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-700 rounded-xl p-3">
+            <div class="text-slate-400">Rent Pipeline R²</div>
+            <div class="mt-1 text-lg font-bold text-white" id="stat-rent-r2">0.784</div>
+          </div>
+        </div>
+        <a href="predict.html" class="mt-6 inline-flex w-full items-center justify-center py-3 px-5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition-colors">
+          Launch AI Price Predictor →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Listings -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Featured Houses Across Lahore &amp; Karachi</h2>
+        <p class="text-sm text-slate-600 mt-1">Representative real listings from the verified Zameen.com snapshot.</p>
+      </div>
+      <a href="search.html" class="text-sm font-semibold text-teal-700 hover:text-teal-800">Explore all listings →</a>
+    </div>
+    <div id="featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="h-80 rounded-xl skeleton-shimmer"></div>
+      <div class="h-80 rounded-xl skeleton-shimmer"></div>
+      <div class="h-80 rounded-xl skeleton-shimmer"></div>
+      <div class="h-80 rounded-xl skeleton-shimmer"></div>
+    </div>
+  </section>
+
+  <!-- Latest Listings -->
+  <section class="bg-white border-y border-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Most Recently Added Snapshot Listings</h2>
+          <p class="text-sm text-slate-600 mt-1">Sorted by scrape window and listing recency (Nov 2026 snapshot — historical asking prices).</p>
+        </div>
+      </div>
+      <div id="latest-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="h-80 rounded-xl skeleton-shimmer"></div>
+        <div class="h-80 rounded-xl skeleton-shimmer"></div>
+        <div class="h-80 rounded-xl skeleton-shimmer"></div>
+        <div class="h-80 rounded-xl skeleton-shimmer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">How PropertyAI Works</h2>
+      <p class="mt-2 text-sm text-slate-600">Two integrated customer workflows backed by reproducible data engineering and FastAPI.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700 font-bold text-sm">1</span>
+        <h3 class="mt-4 font-bold text-slate-900">Choose Buy or Rent &amp; Location</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Select Lahore or Karachi and pick from dynamically loaded neighbourhoods and sub-locations derived directly from the dataset.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700 font-bold text-sm">2</span>
+        <h3 class="mt-4 font-bold text-slate-900">Budget Ranking or ML Inference</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Budget Search ranks exact and near-matching houses transparently; Price Predictor runs log-transformed ExtraTrees pipelines with unseen-location fallback.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700 font-bold text-sm">3</span>
+        <h3 class="mt-4 font-bold text-slate-900">Compare Real Market Evidence</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">Every prediction is paired with structurally comparable actual listings, original asking prices, empirical error bands, and clear limitations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose PropertyAI -->
+  <section class="bg-slate-900 text-slate-100 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-6">
+      <div class="md:col-span-1">
+        <h2 class="text-xl font-bold">Why PropertyAI?</h2>
+        <p class="mt-2 text-xs text-slate-400">Built with strict ML hygiene — zero target leakage, zero fabricated listings.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-teal-400 text-sm">Leakage-Free Validation</h3>
+        <p class="mt-1 text-xs text-slate-300 leading-relaxed">Evaluated on 1,122 untouched test houses grouped to block near-duplicate leakage across splits.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-teal-400 text-sm">City-Conditioned Hierarchy</h3>
+        <p class="mt-1 text-xs text-slate-300 leading-relaxed">Prevents Lahore vs. Karachi DHA naming collisions and falls back smoothly on unseen blocks.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-teal-400 text-sm">Honest Uncertainty</h3>
+        <p class="mt-1 text-xs text-slate-300 leading-relaxed">Displays empirical P50/P75 error bands and historical snapshot notices rather than fake guarantees.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-white border-t border-slate-200 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>PropertyAI · PSEB AI Bootcamp Project · Houses in Lahore &amp; Karachi</p>
+      <p>Zameen.com (Nov 2026). Historical asking prices only — not live availability.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

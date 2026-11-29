@@ -1,0 +1,2529 @@
+{
+  "target_transformation_exp": [
+    {
+      "algorithm": "LinearRegression",
+      "target_transform": "raw_pkr",
+      "buy_cv_mae": 31853459.332525466,
+      "buy_cv_r2": 0.7052415436200048,
+      "rent_cv_mae": 153549.1445234277,
+      "rent_cv_r2": 0.7190672824530959
+    },
+    {
+      "algorithm": "LinearRegression",
+      "target_transform": "log1p",
+      "buy_cv_mae": 23578923.76482981,
+      "buy_cv_r2": 0.7147695551459716,
+      "rent_cv_mae": 122876.79743254534,
+      "rent_cv_r2": 0.7672461554850293
+    },
+    {
+      "algorithm": "Ridge",
+      "target_transform": "raw_pkr",
+      "buy_cv_mae": 31315431.21212678,
+      "buy_cv_r2": 0.7326999620276388,
+      "rent_cv_mae": 153652.77768395637,
+      "rent_cv_r2": 0.6907402539851132
+    },
+    {
+      "algorithm": "Ridge",
+      "target_transform": "log1p",
+      "buy_cv_mae": 23503482.69615059,
+      "buy_cv_r2": 0.7899088478127289,
+      "rent_cv_mae": 121234.95055147693,
+      "rent_cv_r2": 0.7726349270484635
+    },
+    {
+      "algorithm": "RandomForest",
+      "target_transform": "raw_pkr",
+      "buy_cv_mae": 22207017.03439968,
+      "buy_cv_r2": 0.8141840172480207,
+      "rent_cv_mae": 130463.70712908781,
+      "rent_cv_r2": 0.7236278266771204
+    },
+    {
+      "algorithm": "RandomForest",
+      "target_transform": "log1p",
+      "buy_cv_mae": 21828366.382977095,
+      "buy_cv_r2": 0.80624979956088,
+      "rent_cv_mae": 123019.82143314372,
+      "rent_cv_r2": 0.7272822361084051
+    },
+    {
+      "algorithm": "GradientBoosting",
+      "target_transform": "raw_pkr",
+      "buy_cv_mae": 23211820.25396573,
+      "buy_cv_r2": 0.8270752598315163,
+      "rent_cv_mae": 131143.53126108905,
+      "rent_cv_r2": 0.7278339494641541
+    },
+    {
+      "algorithm": "GradientBoosting",
+      "target_transform": "log1p",
+      "buy_cv_mae": 21444834.770255327,
+      "buy_cv_r2": 0.8374482570488361,
+      "rent_cv_mae": 119856.28018628152,
+      "rent_cv_r2": 0.7447028993193887
+    }
+  ],
+  "algorithm_cv_benchmark": [
+    {
+      "algorithm": "DummyRegressor",
+      "overall_mae": 40666051.43486272,
+      "overall_rmse": 103661792.35773796,
+      "overall_r2": 0.07125078775090199,
+      "overall_median_ae": 15099999.999999948,
+      "buy_mae": 63661569.276741095,
+      "buy_rmse": 129878543.80884354,
+      "buy_r2": -0.1094878600933118,
+      "buy_median_ae": 29500000.000000075,
+      "rent_mae": 308287.0322973796,
+      "rent_rmse": 561511.3492352136,
+      "rent_r2": -0.07022673728004891,
+      "rent_median_ae": 194999.99999999988
+    },
+    {
+      "algorithm": "LinearRegression",
+      "overall_mae": 15065016.869563518,
+      "overall_rmse": 52559959.24518454,
+      "overall_r2": 0.7612347769699368,
+      "overall_median_ae": 2359379.1328386366,
+      "buy_mae": 23578923.76482981,
+      "buy_rmse": 65852773.85054997,
+      "buy_r2": 0.7147695551459716,
+      "buy_median_ae": 7597248.097540546,
+      "rent_mae": 122876.79743254534,
+      "rent_rmse": 261859.94472818697,
+      "rent_r2": 0.7672461554850293,
+      "rent_median_ae": 51799.14872222999
+    },
+    {
+      "algorithm": "Ridge",
+      "overall_mae": 15016362.91058807,
+      "overall_rmse": 45108833.84002329,
+      "overall_r2": 0.8241330505042408,
+      "overall_median_ae": 2534683.82704667,
+      "buy_mae": 23503482.69615059,
+      "buy_rmse": 56517118.94145858,
+      "buy_r2": 0.7899088478127289,
+      "buy_median_ae": 7883167.5109191835,
+      "rent_mae": 121234.95055147693,
+      "rent_rmse": 258810.871757515,
+      "rent_r2": 0.7726349270484635,
+      "rent_median_ae": 51074.600854429096
+    },
+    {
+      "algorithm": "DecisionTree",
+      "overall_mae": 16856158.692719404,
+      "overall_rmse": 50932975.621014036,
+      "overall_r2": 0.775787856932677,
+      "overall_median_ae": 2209760.7834758647,
+      "buy_mae": 26376099.581774797,
+      "buy_rmse": 63814131.219622895,
+      "buy_r2": 0.7321562879483599,
+      "buy_median_ae": 8063715.36284288,
+      "rent_mae": 148401.3737190749,
+      "rent_rmse": 324431.36262284935,
+      "rent_r2": 0.6427235580890814,
+      "rent_median_ae": 58545.39480903151
+    },
+    {
+      "algorithm": "RandomForest",
+      "overall_mae": 13949916.104832076,
+      "overall_rmse": 43319115.312543385,
+      "overall_r2": 0.8378114510744723,
+      "overall_median_ae": 2018062.2322120294,
+      "buy_mae": 21828366.382977095,
+      "buy_rmse": 54274672.76076935,
+      "buy_r2": 0.8062497995608803,
+      "buy_median_ae": 6808935.237209778,
+      "rent_mae": 123019.8214331437,
+      "rent_rmse": 283450.582577652,
+      "rent_r2": 0.7272822361084057,
+      "rent_median_ae": 47546.89108847914
+    },
+    {
+      "algorithm": "ExtraTrees",
+      "overall_mae": 13449161.186898977,
+      "overall_rmse": 42158893.40891311,
+      "overall_r2": 0.8463829443258293,
+      "overall_median_ae": 2038712.5927536413,
+      "buy_mae": 21043983.869518667,
+      "buy_rmse": 52821010.27547561,
+      "buy_r2": 0.8164894063813979,
+      "buy_median_ae": 6405912.810830699,
+      "rent_mae": 120039.11136899066,
+      "rent_rmse": 281302.7585999571,
+      "rent_r2": 0.7313995712101289,
+      "rent_median_ae": 46966.95995820068
+    },
+    {
+      "algorithm": "GradientBoosting",
+      "overall_mae": 13704447.753621107,
+      "overall_rmse": 39678450.53976182,
+      "overall_r2": 0.8639274762234346,
+      "overall_median_ae": 2106766.318843968,
+      "buy_mae": 21444834.770255327,
+      "buy_rmse": 49713226.26395867,
+      "buy_r2": 0.8374482570488361,
+      "buy_median_ae": 7217065.464209646,
+      "rent_mae": 119856.28018628152,
+      "rent_rmse": 274248.07106890494,
+      "rent_r2": 0.7447028993193887,
+      "rent_median_ae": 46637.64747507096
+    },
+    {
+      "algorithm": "HistGradientBoosting",
+      "overall_mae": 13980989.33823139,
+      "overall_rmse": 42167845.14014176,
+      "overall_r2": 0.846317701408993,
+      "overall_median_ae": 2105510.223148562,
+      "buy_mae": 21874778.72165515,
+      "buy_rmse": 52832193.70595853,
+      "buy_r2": 0.8164116912747279,
+      "buy_median_ae": 6896344.828263983,
+      "rent_mae": 127172.50443466763,
+      "rent_rmse": 291787.9017312353,
+      "rent_r2": 0.7110030353359487,
+      "rent_median_ae": 51032.29799626663
+    },
+    {
+      "algorithm": "XGBoost",
+      "overall_mae": 13728203.706066135,
+      "overall_rmse": 41101572.79340156,
+      "overall_r2": 0.8539915761496082,
+      "overall_median_ae": 2056188.0,
+      "buy_mae": 21480575.81232639,
+      "buy_rmse": 51496260.369927295,
+      "buy_r2": 0.8255788614274646,
+      "buy_median_ae": 6945792.0,
+      "rent_mae": 122578.07167885435,
+      "rent_rmse": 283827.76570282766,
+      "rent_r2": 0.7265559509292974,
+      "rent_median_ae": 46998.984375
+    }
+  ],
+  "architecture_comparison_test": [
+    {
+      "algorithm": "Ridge",
+      "architecture": "Arch_A_BuyRent",
+      "overall": {
+        "mae": 12674718.597045437,
+        "rmse": 39155627.59335727,
+        "r2": 0.8761833669062412,
+        "median_ae": 2188844.0775813255
+      },
+      "buy": {
+        "mae": 19715405.23310038,
+        "rmse": 48912947.29908812,
+        "r2": 0.8568531783955583,
+        "median_ae": 6863497.319851663
+      },
+      "rent": {
+        "mae": 113295.04537420919,
+        "rmse": 214475.80021593577,
+        "r2": 0.7478624033488984,
+        "median_ae": 54233.20163170644
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 14609072.99682521,
+          "rmse": 31059889.178531718,
+          "r2": 0.7812276822681882,
+          "median_ae": 6348097.997109443
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 79704.1810292012,
+          "rmse": 147058.10319864118,
+          "r2": 0.7474681034413646,
+          "median_ae": 44843.12334510799
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 26686220.621436547,
+          "rmse": 65890486.90033294,
+          "r2": 0.8618726702669053,
+          "median_ae": 8395813.071380747
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 145738.9045952413,
+          "rmse": 263706.9898913354,
+          "r2": 0.7133298261956686,
+          "median_ae": 68136.53974927787
+        }
+      ]
+    },
+    {
+      "algorithm": "Ridge",
+      "architecture": "Arch_B_CityPurpose",
+      "overall": {
+        "mae": 12273732.877385832,
+        "rmse": 36365620.73253058,
+        "r2": 0.8931996633481496,
+        "median_ae": 2355585.100016052
+      },
+      "buy": {
+        "mae": 19089939.34816193,
+        "rmse": 45427641.77222647,
+        "r2": 0.8765263093679504,
+        "median_ae": 6783740.565173745
+      },
+      "rent": {
+        "mae": 112808.6776637205,
+        "rmse": 217728.8790838499,
+        "r2": 0.7401557633518301,
+        "median_ae": 52592.15810195793
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 14361715.444382882,
+          "rmse": 30533120.98594131,
+          "r2": 0.7885854070184993,
+          "median_ae": 6256657.539619084
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 79253.87525281377,
+          "rmse": 154664.82498325448,
+          "r2": 0.7206675250698171,
+          "median_ae": 40998.637954410166
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 25544587.11154451,
+          "rmse": 60068122.64822969,
+          "r2": 0.8852051776635577,
+          "median_ae": 8731117.825504377
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 145217.706333767,
+          "rmse": 264742.52846924524,
+          "r2": 0.7110739824416543,
+          "median_ae": 68696.47508585124
+        }
+      ]
+    },
+    {
+      "algorithm": "Ridge",
+      "architecture": "Arch_C_Unified",
+      "overall": {
+        "mae": 12631062.25410148,
+        "rmse": 37655692.63419221,
+        "r2": 0.8854877646816239,
+        "median_ae": 2405777.8895584755
+      },
+      "buy": {
+        "mae": 19646527.87239331,
+        "rmse": 47039244.013343364,
+        "r2": 0.8676101435142449,
+        "median_ae": 7089898.687470421
+      },
+      "rent": {
+        "mae": 114636.00211183695,
+        "rmse": 204049.90861499126,
+        "r2": 0.7717799351981492,
+        "median_ae": 59583.21153687799
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 14663689.35267533,
+          "rmse": 30938791.924738936,
+          "r2": 0.7829302692543121,
+          "median_ae": 6238649.579313584
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 79621.82809283935,
+          "rmse": 143198.03420531366,
+          "r2": 0.7605513281040354,
+          "median_ae": 36754.246627050445
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 26448758.08845569,
+          "rmse": 62662493.562028944,
+          "r2": 0.8750749509719906,
+          "median_ae": 8771179.614877656
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 148454.57018872246,
+          "rmse": 249089.37696434138,
+          "r2": 0.7442299787799621,
+          "median_ae": 76192.90518469631
+        }
+      ]
+    },
+    {
+      "algorithm": "RandomForest",
+      "architecture": "Arch_A_BuyRent",
+      "overall": {
+        "mae": 11676995.508377261,
+        "rmse": 39330571.13280229,
+        "r2": 0.8750744938878318,
+        "median_ae": 1916538.3899903195
+      },
+      "buy": {
+        "mae": 18160782.573786605,
+        "rmse": 49131487.3257974,
+        "r2": 0.8555711785204023,
+        "median_ae": 5707201.442616276
+      },
+      "rent": {
+        "mae": 109147.1212077451,
+        "rmse": 214728.62455829544,
+        "r2": 0.7472676127549636,
+        "median_ae": 45538.61794476511
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13650865.820369633,
+          "rmse": 29174313.43513197,
+          "r2": 0.80698375912274,
+          "median_ae": 5393016.513891844
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 90346.82660917609,
+          "rmse": 195099.99030457906,
+          "r2": 0.5555193941879899,
+          "median_ae": 42242.998677785086
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 24317412.35229991,
+          "rmse": 67433518.83158237,
+          "r2": 0.8553275527370067,
+          "median_ae": 6783057.064802906
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 127305.45452733857,
+          "rmse": 232116.5056242376,
+          "r2": 0.7778986110074403,
+          "median_ae": 56200.64611524786
+        }
+      ]
+    },
+    {
+      "algorithm": "RandomForest",
+      "architecture": "Arch_B_CityPurpose",
+      "overall": {
+        "mae": 11633891.157377526,
+        "rmse": 39657779.334057026,
+        "r2": 0.8729872277069692,
+        "median_ae": 1646212.1199248629
+      },
+      "buy": {
+        "mae": 18092586.34631496,
+        "rmse": 49540230.92280957,
+        "r2": 0.853158065305185,
+        "median_ae": 5684327.6796485
+      },
+      "rent": {
+        "mae": 110809.66644449218,
+        "rmse": 217617.36915124374,
+        "r2": 0.7404218538548912,
+        "median_ae": 49423.82118308911
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13403673.775793577,
+          "rmse": 29738374.202507544,
+          "r2": 0.7994479950353232,
+          "median_ae": 4951428.867885247
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 88603.82199199792,
+          "rmse": 197661.3237138772,
+          "r2": 0.5437722272899397,
+          "median_ae": 39577.71740830323
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 24493568.967256974,
+          "rmse": 67803427.84212045,
+          "r2": 0.8537359874814788,
+          "median_ae": 6805759.967490358
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 132257.26254982813,
+          "rmse": 235290.58235704037,
+          "r2": 0.7717828297692593,
+          "median_ae": 60075.612936874735
+        }
+      ]
+    },
+    {
+      "algorithm": "RandomForest",
+      "architecture": "Arch_C_Unified",
+      "overall": {
+        "mae": 11920067.25547918,
+        "rmse": 39009756.307239756,
+        "r2": 0.8771041872144494,
+        "median_ae": 1896019.503448872
+      },
+      "buy": {
+        "mae": 18540057.31184043,
+        "rmse": 48730716.67105164,
+        "r2": 0.8579178103175964,
+        "median_ae": 5710370.682144068
+      },
+      "rent": {
+        "mae": 109216.5097627142,
+        "rmse": 217386.30314081212,
+        "r2": 0.7409728010854237,
+        "median_ae": 48378.94227568002
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 14086398.883229295,
+          "rmse": 30421811.826278456,
+          "r2": 0.7901240303902851,
+          "median_ae": 5458468.835184764
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 86274.31439029533,
+          "rmse": 175351.7752438271,
+          "r2": 0.6409469217856005,
+          "median_ae": 44817.557397330005
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 24619887.074582595,
+          "rmse": 65977466.79366851,
+          "r2": 0.8615077547588709,
+          "median_ae": 7216929.750086449
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 131375.3130980261,
+          "rmse": 251399.398544028,
+          "r2": 0.7394640274198857,
+          "median_ae": 55849.780443383264
+        }
+      ]
+    },
+    {
+      "algorithm": "ExtraTrees",
+      "architecture": "Arch_A_BuyRent",
+      "overall": {
+        "mae": 11538486.39655533,
+        "rmse": 36512147.27215778,
+        "r2": 0.892337276810641,
+        "median_ae": 1893805.4061362017
+      },
+      "buy": {
+        "mae": 17944722.463583153,
+        "rmse": 45610699.337274365,
+        "r2": 0.8755291925042633,
+        "median_ae": 5908347.424344629
+      },
+      "rent": {
+        "mae": 108998.22734192316,
+        "rmse": 211881.68017712623,
+        "r2": 0.7539248086916386,
+        "median_ae": 47937.24853816134
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13548521.315025693,
+          "rmse": 30223104.407628678,
+          "r2": 0.7928567875845565,
+          "median_ae": 5502674.213095203
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 86397.76818152446,
+          "rmse": 172171.73175462874,
+          "r2": 0.6538518491925518,
+          "median_ae": 39867.64241452086
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 23946115.478883635,
+          "rmse": 60607819.0846761,
+          "r2": 0.8831331076313296,
+          "median_ae": 6570305.879852273
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 130826.96350660095,
+          "rmse": 244179.91432158757,
+          "r2": 0.7542128913042637,
+          "median_ae": 60261.22191044502
+        }
+      ]
+    },
+    {
+      "algorithm": "ExtraTrees",
+      "architecture": "Arch_B_CityPurpose",
+      "overall": {
+        "mae": 10994823.998702174,
+        "rmse": 34769273.047502,
+        "r2": 0.9023703274309758,
+        "median_ae": 1782537.889274191
+      },
+      "buy": {
+        "mae": 17096557.926906176,
+        "rmse": 43433466.33337505,
+        "r2": 0.8871288301450478,
+        "median_ae": 5336689.507680029
+      },
+      "rent": {
+        "mae": 108603.91339527692,
+        "rmse": 219306.19705071117,
+        "r2": 0.736377288291916,
+        "median_ae": 44409.01361160807
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13004204.357101247,
+          "rmse": 29207527.34116242,
+          "r2": 0.8065440248649367,
+          "median_ae": 5175222.42002923
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 85120.2733238344,
+          "rmse": 184177.42678074044,
+          "r2": 0.6038942723573576,
+          "median_ae": 35007.39375352417
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 22683159.01726488,
+          "rmse": 57421026.89480928,
+          "r2": 0.8950998540316148,
+          "median_ae": 5606845.434123665
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 131285.67307403605,
+          "rmse": 248566.098507545,
+          "r2": 0.7453034758635295,
+          "median_ae": 59536.84094076976
+        }
+      ]
+    },
+    {
+      "algorithm": "ExtraTrees",
+      "architecture": "Arch_C_Unified",
+      "overall": {
+        "mae": 11451807.523055483,
+        "rmse": 35607668.59576521,
+        "r2": 0.8976052499683043,
+        "median_ae": 1725521.239704674
+      },
+      "buy": {
+        "mae": 17810591.623044245,
+        "rmse": 44480816.437443115,
+        "r2": 0.8816196704424213,
+        "median_ae": 5461174.266378827
+      },
+      "rent": {
+        "mae": 106979.31488694802,
+        "rmse": 212297.1584908804,
+        "r2": 0.7529588059161573,
+        "median_ae": 45020.908813475224
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13750766.096640052,
+          "rmse": 30850143.28585675,
+          "r2": 0.784172422982547,
+          "median_ae": 5107414.945253193
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 83990.40460205892,
+          "rmse": 168605.36083674012,
+          "r2": 0.6680435753798809,
+          "median_ae": 40280.63129916685
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 23352787.654155232,
+          "rmse": 58140141.854346104,
+          "r2": 0.8924559576442866,
+          "median_ae": 6206609.632606398
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 129183.23799137746,
+          "rmse": 247273.381312372,
+          "r2": 0.7479457863948342,
+          "median_ae": 58291.64237599494
+        }
+      ]
+    },
+    {
+      "algorithm": "GradientBoosting",
+      "architecture": "Arch_A_BuyRent",
+      "overall": {
+        "mae": 11570007.786541255,
+        "rmse": 32971329.94588781,
+        "r2": 0.9122062616039197,
+        "median_ae": 2018854.505304928
+      },
+      "buy": {
+        "mae": 17995877.483233634,
+        "rmse": 41187495.83806015,
+        "r2": 0.8985002854951051,
+        "median_ae": 6426015.344022758
+      },
+      "rent": {
+        "mae": 105490.88350944709,
+        "rmse": 206540.4719531715,
+        "r2": 0.7661747834288215,
+        "median_ae": 47252.13906877814
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13209198.538089028,
+          "rmse": 26851273.67696175,
+          "r2": 0.8364982722337699,
+          "median_ae": 6218257.757132612
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 81994.46604013068,
+          "rmse": 160422.30326433093,
+          "r2": 0.6994838507602477,
+          "median_ae": 40374.08566372143
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 24530324.06953301,
+          "rmse": 55027129.467534356,
+          "r2": 0.9036641577406406,
+          "median_ae": 7200203.464704998
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 128184.98428468932,
+          "rmse": 242908.90669752308,
+          "r2": 0.7567649787127404,
+          "median_ae": 57822.87754887252
+        }
+      ]
+    },
+    {
+      "algorithm": "GradientBoosting",
+      "architecture": "Arch_B_CityPurpose",
+      "overall": {
+        "mae": 11207618.899942068,
+        "rmse": 32418907.21323488,
+        "r2": 0.9151235211249426,
+        "median_ae": 2007796.719498042
+      },
+      "buy": {
+        "mae": 17430354.61836513,
+        "rmse": 40497430.83355652,
+        "r2": 0.9018728943158631,
+        "median_ae": 5869565.94863987
+      },
+      "rent": {
+        "mae": 105517.20876047277,
+        "rmse": 197077.38546394598,
+        "r2": 0.7871103248679752,
+        "median_ae": 44163.68705578265
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13669346.700233318,
+          "rmse": 29644910.559477437,
+          "r2": 0.8007066291122806,
+          "median_ae": 5533487.074317202
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 79953.34595726673,
+          "rmse": 153649.74128621846,
+          "r2": 0.7243220776650023,
+          "median_ae": 35778.311369677045
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 22564625.296077967,
+          "rmse": 51761075.89960002,
+          "r2": 0.9147605237690681,
+          "median_ae": 6694451.764877524
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 130208.15917527665,
+          "rmse": 231410.14922444185,
+          "r2": 0.7792483127985166,
+          "median_ae": 52510.84238617233
+        }
+      ]
+    },
+    {
+      "algorithm": "GradientBoosting",
+      "architecture": "Arch_C_Unified",
+      "overall": {
+        "mae": 12043826.921230083,
+        "rmse": 33231403.378253527,
+        "r2": 0.9108157887276142,
+        "median_ae": 2282566.9470087625
+      },
+      "buy": {
+        "mae": 18736519.71976536,
+        "rmse": 41512402.547488645,
+        "r2": 0.89689261256107,
+        "median_ae": 6977904.88159623
+      },
+      "rent": {
+        "mae": 103265.82409145807,
+        "rmse": 198979.17151841908,
+        "r2": 0.7829817526925126,
+        "median_ae": 50793.67516055232
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13677501.57059345,
+          "rmse": 26899103.975995224,
+          "r2": 0.8359152606547525,
+          "median_ae": 6145717.55635554
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 79739.18106824323,
+          "rmse": 148152.56337555576,
+          "r2": 0.7436952465722069,
+          "median_ae": 39465.11859407247
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 25642745.153667808,
+          "rmse": 55570008.672682114,
+          "r2": 0.9017539470200474,
+          "median_ae": 8328596.090176925
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 125989.11832851435,
+          "rmse": 237978.52299567818,
+          "r2": 0.7665387769765795,
+          "median_ae": 57692.59225066332
+        }
+      ]
+    },
+    {
+      "algorithm": "XGBoost",
+      "architecture": "Arch_A_BuyRent",
+      "overall": {
+        "mae": 11577212.019792363,
+        "rmse": 34320050.73680286,
+        "r2": 0.9048767995094977,
+        "median_ae": 1914288.875
+      },
+      "buy": {
+        "mae": 18007312.727399167,
+        "rmse": 42872341.71695374,
+        "r2": 0.8900263964930903,
+        "median_ae": 6171848.0
+      },
+      "rent": {
+        "mae": 105146.48934747209,
+        "rmse": 201884.68563316227,
+        "r2": 0.7765976346922266,
+        "median_ae": 49607.1875
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13367559.46746988,
+          "rmse": 28094053.77238937,
+          "r2": 0.8210130437041157,
+          "median_ae": 5645548.0
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 82605.74611347854,
+          "rmse": 160053.7714673228,
+          "r2": 0.7008629924848825,
+          "median_ae": 45952.2265625
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 24341186.42105263,
+          "rmse": 57181601.700468644,
+          "r2": 0.8959728226062805,
+          "median_ae": 7149230.0
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 126917.54866615853,
+          "rmse": 235330.95806108046,
+          "r2": 0.77170449922645,
+          "median_ae": 56381.0
+        }
+      ]
+    },
+    {
+      "algorithm": "XGBoost",
+      "architecture": "Arch_B_CityPurpose",
+      "overall": {
+        "mae": 10809622.64707623,
+        "rmse": 31156375.730710924,
+        "r2": 0.9216057017704482,
+        "median_ae": 1747288.0
+      },
+      "buy": {
+        "mae": 16808001.61613352,
+        "rmse": 38920239.944898576,
+        "r2": 0.9093672698225566,
+        "median_ae": 6089996.0
+      },
+      "rent": {
+        "mae": 107800.11915516439,
+        "rmse": 205913.7080518868,
+        "r2": 0.7675917535727229,
+        "median_ae": 46272.890625
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 12960992.236144578,
+          "rmse": 27918156.761507757,
+          "r2": 0.8232473038359102,
+          "median_ae": 5486426.0
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 86781.89930555556,
+          "rmse": 183007.42684491654,
+          "r2": 0.6089108659201607,
+          "median_ae": 39973.765625
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 22059675.60526316,
+          "rmse": 50186157.653592125,
+          "r2": 0.9198687208230508,
+          "median_ae": 7189024.0
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 128100.64369283537,
+          "rmse": 225842.84641168878,
+          "r2": 0.7897423024104432,
+          "median_ae": 53755.6875
+        }
+      ]
+    },
+    {
+      "algorithm": "XGBoost",
+      "architecture": "Arch_C_Unified",
+      "overall": {
+        "mae": 11869535.6642505,
+        "rmse": 34645571.59450149,
+        "r2": 0.9030637816080073,
+        "median_ae": 2131028.0
+      },
+      "buy": {
+        "mae": 18463796.021383867,
+        "rmse": 43278977.32020476,
+        "r2": 0.8879303477556287,
+        "median_ae": 6670896.0
+      },
+      "rent": {
+        "mae": 104589.76653613524,
+        "rmse": 204756.75445492947,
+        "r2": 0.7701960500476405,
+        "median_ae": 48548.4375
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13401196.444277108,
+          "rmse": 26789038.224815294,
+          "r2": 0.8372553172552155,
+          "median_ae": 6196645.0
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 81236.12843276515,
+          "rmse": 159042.95332851147,
+          "r2": 0.7046294553816808,
+          "median_ae": 42695.046875
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 25374910.575657893,
+          "rmse": 58739820.676323146,
+          "r2": 0.8902260187731256,
+          "median_ae": 7727764.0
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 127145.96333841463,
+          "rmse": 240807.2248406379,
+          "r2": 0.7609557771463051,
+          "median_ae": 52531.0
+        }
+      ]
+    }
+  ],
+  "tuned_cv_results": {
+    "XGBoost": {
+      "Buy": {
+        "params": {
+          "subsample": 0.8,
+          "reg_lambda": 2.0,
+          "n_estimators": 450,
+          "min_child_weight": 5,
+          "max_depth": 6,
+          "learning_rate": 0.025,
+          "colsample_bytree": 0.85
+        },
+        "cv_mae": 21274462.0
+      },
+      "Rent": {
+        "params": {
+          "subsample": 0.9,
+          "reg_lambda": 1.0,
+          "n_estimators": 450,
+          "min_child_weight": 5,
+          "max_depth": 4,
+          "learning_rate": 0.025,
+          "colsample_bytree": 0.85
+        },
+        "cv_mae": 119303.0421875
+      }
+    },
+    "GradientBoosting": {
+      "Buy": {
+        "params": {
+          "subsample": 0.9,
+          "n_estimators": 300,
+          "min_samples_leaf": 3,
+          "max_depth": 4,
+          "learning_rate": 0.08
+        },
+        "cv_mae": 21502507.31976524
+      },
+      "Rent": {
+        "params": {
+          "subsample": 0.9,
+          "n_estimators": 150,
+          "min_samples_leaf": 3,
+          "max_depth": 3,
+          "learning_rate": 0.05
+        },
+        "cv_mae": 118898.01554838251
+      }
+    },
+    "HistGradientBoosting": {
+      "Buy": {
+        "params": {
+          "min_samples_leaf": 15,
+          "max_leaf_nodes": 31,
+          "max_iter": 300,
+          "learning_rate": 0.03,
+          "l2_regularization": 3.0
+        },
+        "cv_mae": 21725053.461495567
+      },
+      "Rent": {
+        "params": {
+          "min_samples_leaf": 10,
+          "max_leaf_nodes": 20,
+          "max_iter": 300,
+          "learning_rate": 0.03,
+          "l2_regularization": 0.5
+        },
+        "cv_mae": 123990.16311364718
+      }
+    },
+    "ExtraTrees": {
+      "Buy": {
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 2,
+          "max_features": 0.6,
+          "max_depth": 18
+        },
+        "cv_mae": 20932012.76192682
+      },
+      "Rent": {
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.6,
+          "max_depth": 14
+        },
+        "cv_mae": 117341.02969300591
+      }
+    },
+    "RandomForest": {
+      "Buy": {
+        "params": {
+          "n_estimators": 200,
+          "min_samples_leaf": 2,
+          "max_features": 0.6,
+          "max_depth": 18
+        },
+        "cv_mae": 21725590.12859329
+      },
+      "Rent": {
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.6,
+          "max_depth": 18
+        },
+        "cv_mae": 121679.17935969177
+      }
+    }
+  },
+  "outlier_sensitivity": [
+    {
+      "algorithm": "XGBoost",
+      "train_regime": "all_train",
+      "buy": {
+        "mae": 17419391.706536856,
+        "rmse": 40558476.484007195,
+        "r2": 0.9015768386058849,
+        "median_ae": 5567196.0
+      },
+      "rent": {
+        "mae": 103663.46774193548,
+        "rmse": 200971.832717575,
+        "r2": 0.778613364032045,
+        "median_ae": 49984.34375
+      }
+    },
+    {
+      "algorithm": "XGBoost",
+      "train_regime": "drop_gt100_marla_train",
+      "buy": {
+        "mae": 17612797.727399167,
+        "rmse": 43896478.003519356,
+        "r2": 0.8847095332647781,
+        "median_ae": 5829964.0
+      },
+      "rent": {
+        "mae": 109132.15575566067,
+        "rmse": 209101.47859929668,
+        "r2": 0.7603401833318573,
+        "median_ae": 48582.28125
+      }
+    },
+    {
+      "algorithm": "ExtraTrees",
+      "train_regime": "all_train",
+      "buy": {
+        "mae": 17697983.28106841,
+        "rmse": 44665764.87806792,
+        "r2": 0.8806331878828416,
+        "median_ae": 5860430.576835407
+      },
+      "rent": {
+        "mae": 105331.2188470657,
+        "rmse": 198736.69682762944,
+        "r2": 0.7835103444033642,
+        "median_ae": 49355.141191898845
+      }
+    },
+    {
+      "algorithm": "ExtraTrees",
+      "train_regime": "drop_gt100_marla_train",
+      "buy": {
+        "mae": 17176650.99193683,
+        "rmse": 44249556.88648635,
+        "r2": 0.8828474093848614,
+        "median_ae": 5546326.433258474
+      },
+      "rent": {
+        "mae": 106948.29239493476,
+        "rmse": 207367.00822139203,
+        "r2": 0.7642995894264872,
+        "median_ae": 51584.87452263257
+      }
+    },
+    {
+      "algorithm": "GradientBoosting",
+      "train_regime": "all_train",
+      "buy": {
+        "mae": 17750984.29344872,
+        "rmse": 38662041.97527772,
+        "r2": 0.9105658012231338,
+        "median_ae": 6091740.091725811
+      },
+      "rent": {
+        "mae": 104992.98206896828,
+        "rmse": 200888.19134521647,
+        "r2": 0.7787976010820046,
+        "median_ae": 48917.857179628656
+      }
+    },
+    {
+      "algorithm": "GradientBoosting",
+      "train_regime": "drop_gt100_marla_train",
+      "buy": {
+        "mae": 18422505.90906349,
+        "rmse": 41013398.0460324,
+        "r2": 0.8993565419295959,
+        "median_ae": 6550805.446626343
+      },
+      "rent": {
+        "mae": 104669.01759570408,
+        "rmse": 195231.87060981707,
+        "r2": 0.7910788315430646,
+        "median_ae": 48772.189046795946
+      }
+    }
+  ],
+  "final_test_comparison": [
+    {
+      "algorithm": "DummyRegressor",
+      "overall": {
+        "mae": 38334849.22265915,
+        "rmse": 107370421.35815348,
+        "r2": 0.06897803645108624,
+        "median_ae": 14949974.974969365
+      },
+      "buy": {
+        "mae": 59667800.87318993,
+        "rmse": 134126721.80214687,
+        "r2": -0.07637763346224236,
+        "median_ae": 27449974.974969365
+      },
+      "rent": {
+        "mae": 274322.5806451613,
+        "rmse": 443479.9454707613,
+        "r2": -0.07802538114450686,
+        "median_ae": 175000.00000000012
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 37376259.461860605,
+          "rmse": 67208491.51964661,
+          "r2": -0.024332282277327533,
+          "median_ae": 25050025.025030635
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 180641.41919191918,
+          "rmse": 292936.86550470605,
+          "r2": -0.0020430512842444237,
+          "median_ae": 152499.99999999988
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 90098687.99720858,
+          "rmse": 190741684.05146655,
+          "r2": -0.15751174907641685,
+          "median_ae": 31949974.974969365
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 364804.8731707317,
+          "rmse": 551136.4347042856,
+          "r2": -0.25215321142437674,
+          "median_ae": 194999.99999999988
+        }
+      ],
+      "cv_buy_mae": null,
+      "cv_rent_mae": null
+    },
+    {
+      "algorithm": "LinearRegression",
+      "overall": {
+        "mae": 12828668.49048855,
+        "rmse": 38679018.314852655,
+        "r2": 0.8791792582520765,
+        "median_ae": 2286964.2415130623
+      },
+      "buy": {
+        "mae": 19954915.82091525,
+        "rmse": 48317562.079898514,
+        "r2": 0.8603168336116578,
+        "median_ae": 6952273.314249136
+      },
+      "rent": {
+        "mae": 114594.46920618314,
+        "rmse": 215138.07355297453,
+        "r2": 0.7463028631136641,
+        "median_ae": 54965.45332655235
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 14874454.70956412,
+          "rmse": 31964585.845418602,
+          "r2": 0.7682974957009829,
+          "median_ae": 6457912.907308195
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 79921.31984410626,
+          "rmse": 138891.08136357626,
+          "r2": 0.7747384652192878,
+          "median_ae": 44875.28116088989
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 26890413.719634708,
+          "rmse": 64240194.636574015,
+          "r2": 0.8687050933407552,
+          "median_ae": 8216513.815388326
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 148083.65737053056,
+          "rmse": 268991.2902516549,
+          "r2": 0.7017258182791523,
+          "median_ae": 71228.79817255633
+        }
+      ],
+      "cv_buy_mae": null,
+      "cv_rent_mae": null
+    },
+    {
+      "algorithm": "Ridge",
+      "overall": {
+        "mae": 12674718.597045437,
+        "rmse": 39155627.59335727,
+        "r2": 0.8761833669062412,
+        "median_ae": 2188844.0775813255
+      },
+      "buy": {
+        "mae": 19715405.23310038,
+        "rmse": 48912947.29908812,
+        "r2": 0.8568531783955583,
+        "median_ae": 6863497.319851663
+      },
+      "rent": {
+        "mae": 113295.04537420919,
+        "rmse": 214475.80021593577,
+        "r2": 0.7478624033488984,
+        "median_ae": 54233.20163170644
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 14609072.99682521,
+          "rmse": 31059889.178531718,
+          "r2": 0.7812276822681882,
+          "median_ae": 6348097.997109443
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 79704.1810292012,
+          "rmse": 147058.10319864118,
+          "r2": 0.7474681034413646,
+          "median_ae": 44843.12334510799
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 26686220.621436547,
+          "rmse": 65890486.90033294,
+          "r2": 0.8618726702669053,
+          "median_ae": 8395813.071380747
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 145738.9045952413,
+          "rmse": 263706.9898913354,
+          "r2": 0.7133298261956686,
+          "median_ae": 68136.53974927787
+        }
+      ],
+      "cv_buy_mae": null,
+      "cv_rent_mae": null
+    },
+    {
+      "algorithm": "RandomForest",
+      "overall": {
+        "mae": 11587207.712885533,
+        "rmse": 38779496.68273896,
+        "r2": 0.8785507190784393,
+        "median_ae": 2020388.7931278162
+      },
+      "buy": {
+        "mae": 18020975.77683476,
+        "rmse": 48443090.22931362,
+        "r2": 0.859590102156165,
+        "median_ae": 5676979.850127108
+      },
+      "rent": {
+        "mae": 108599.18191904543,
+        "rmse": 211133.91341278187,
+        "r2": 0.7556586268639477,
+        "median_ae": 49531.97690345766
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13468235.520534327,
+          "rmse": 28588702.435335137,
+          "r2": 0.8146547532455716,
+          "median_ae": 5324816.5580738485
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 89458.06310058088,
+          "rmse": 191351.44573553075,
+          "r2": 0.5724353259541382,
+          "median_ae": 43630.74837003663
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 24236065.27145542,
+          "rmse": 66592726.93033793,
+          "r2": 0.858912745862354,
+          "median_ae": 6922865.680186361
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 127086.7015583429,
+          "rmse": 228621.5313242264,
+          "r2": 0.7845366115095312,
+          "median_ae": 55422.58465648454
+        }
+      ],
+      "cv_buy_mae": 21725590.12859329,
+      "cv_rent_mae": 121679.17935969177
+    },
+    {
+      "algorithm": "ExtraTrees",
+      "overall": {
+        "mae": 11379053.886170732,
+        "rmse": 35755693.16309552,
+        "r2": 0.8967521504193195,
+        "median_ae": 1856128.5260239467
+      },
+      "buy": {
+        "mae": 17697983.281068422,
+        "rmse": 44665764.87806789,
+        "r2": 0.8806331878828417,
+        "median_ae": 5860430.576835407
+      },
+      "rent": {
+        "mae": 105331.21884706573,
+        "rmse": 198736.6968276296,
+        "r2": 0.7835103444033638,
+        "median_ae": 49355.141191898845
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13378825.577035189,
+          "rmse": 29779088.262425866,
+          "r2": 0.7988984777190581,
+          "median_ae": 5474588.308455543
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 84437.77796525063,
+          "rmse": 173584.0907164963,
+          "r2": 0.6481495117624784,
+          "median_ae": 40935.96006003246
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 23594201.857298,
+          "rmse": 59227688.90465833,
+          "r2": 0.8883949733000027,
+          "median_ae": 6678177.925591875
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 125511.2251621847,
+          "rmse": 220320.98815587242,
+          "r2": 0.7998982124460792,
+          "median_ae": 57264.276246210735
+        }
+      ],
+      "cv_buy_mae": 20932012.76192682,
+      "cv_rent_mae": 117341.02969300591
+    },
+    {
+      "algorithm": "GradientBoosting",
+      "overall": {
+        "mae": 11412896.505136741,
+        "rmse": 30949674.84598962,
+        "r2": 0.9226424346201769,
+        "median_ae": 1985663.57234432
+      },
+      "buy": {
+        "mae": 17750984.29344872,
+        "rmse": 38662041.97527772,
+        "r2": 0.9105658012231338,
+        "median_ae": 6091740.091725811
+      },
+      "rent": {
+        "mae": 104992.98206896828,
+        "rmse": 200888.19134521647,
+        "r2": 0.7787976010820046,
+        "median_ae": 48917.857179628656
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 14224288.689517133,
+          "rmse": 31766863.843860235,
+          "r2": 0.7711550951917938,
+          "median_ae": 5741024.817952607
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 84766.05893836441,
+          "rmse": 173255.64389056966,
+          "r2": 0.6494797585991737,
+          "median_ae": 36986.12444949477
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 22565387.83171059,
+          "rmse": 46450925.54478807,
+          "r2": 0.9313527844473385,
+          "median_ae": 7165707.140243461
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 124529.22977560031,
+          "rmse": 224369.31416359358,
+          "r2": 0.7924770427257204,
+          "median_ae": 56849.087330058916
+        }
+      ],
+      "cv_buy_mae": 21502507.31976524,
+      "cv_rent_mae": 118898.01554838251
+    },
+    {
+      "algorithm": "HistGradientBoosting",
+      "overall": {
+        "mae": 12235179.668432163,
+        "rmse": 37172473.08045204,
+        "r2": 0.8884078814009412,
+        "median_ae": 2039708.145747792
+      },
+      "buy": {
+        "mae": 19033807.8704919,
+        "rmse": 46435603.93563465,
+        "r2": 0.8709861780315596,
+        "median_ae": 6333194.009117119
+      },
+      "rent": {
+        "mae": 105617.19378960118,
+        "rmse": 203633.64986119478,
+        "r2": 0.7727101164714507,
+        "median_ae": 48830.55635024293
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13637322.744317438,
+          "rmse": 28186893.08106997,
+          "r2": 0.8198281323601038,
+          "median_ae": 5488859.013095561
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 80425.62285535039,
+          "rmse": 148101.20200832098,
+          "r2": 0.7438729266662434,
+          "median_ae": 44041.90237644283
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 26400720.131552428,
+          "rmse": 63366022.90832909,
+          "r2": 0.8722540669919068,
+          "median_ae": 8162260.7161462605
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 129948.56474073122,
+          "rmse": 245626.52650497927,
+          "r2": 0.7512919970333582,
+          "median_ae": 54091.78566603828
+        }
+      ],
+      "cv_buy_mae": 21725053.461495567,
+      "cv_rent_mae": 123990.16311364718
+    },
+    {
+      "algorithm": "XGBoost",
+      "overall": {
+        "mae": 11199927.820409982,
+        "rmse": 32467783.258845486,
+        "r2": 0.9148674018305619,
+        "median_ae": 1817481.5
+      },
+      "buy": {
+        "mae": 17419391.706536856,
+        "rmse": 40558476.484007195,
+        "r2": 0.9015768386058849,
+        "median_ae": 5567196.0
+      },
+      "rent": {
+        "mae": 103663.46774193548,
+        "rmse": 200971.832717575,
+        "r2": 0.778613364032045,
+        "median_ae": 49984.34375
+      },
+      "segments": [
+        {
+          "segment": "Lahore Buy",
+          "city": "Lahore",
+          "purpose": "Buy",
+          "n_records": 415,
+          "mae": 13415387.327710843,
+          "rmse": 29225772.342106365,
+          "r2": 0.8063022579517174,
+          "median_ae": 5203224.0
+        },
+        {
+          "segment": "Lahore Rent",
+          "city": "Lahore",
+          "purpose": "Rent",
+          "n_records": 198,
+          "mae": 81664.28555082071,
+          "rmse": 157386.64653176672,
+          "r2": 0.7107495228013181,
+          "median_ae": 42718.6953125
+        },
+        {
+          "segment": "Karachi Buy",
+          "city": "Karachi",
+          "purpose": "Buy",
+          "n_records": 304,
+          "mae": 22885384.52631579,
+          "rmse": 52197667.27118031,
+          "r2": 0.9133165132684697,
+          "median_ae": 6547016.0
+        },
+        {
+          "segment": "Karachi Rent",
+          "city": "Karachi",
+          "purpose": "Rent",
+          "n_records": 205,
+          "mae": 124911.45834603658,
+          "rmse": 235532.2966067259,
+          "r2": 0.7713136934681551,
+          "median_ae": 55588.015625
+        }
+      ],
+      "cv_buy_mae": 21274462.0,
+      "cv_rent_mae": 119303.0421875
+    }
+  ],
+  "selected_buy_algorithm": "ExtraTrees",
+  "selected_rent_algorithm": "ExtraTrees",
+  "selected_city_purpose_test": [
+    {
+      "segment": "Lahore Buy",
+      "city": "Lahore",
+      "purpose": "Buy",
+      "n_records": 415,
+      "mae": 13378825.577035189,
+      "rmse": 29779088.262425866,
+      "r2": 0.7988984777190581,
+      "median_ae": 5474588.308455543
+    },
+    {
+      "segment": "Lahore Rent",
+      "city": "Lahore",
+      "purpose": "Rent",
+      "n_records": 198,
+      "mae": 84437.77796525063,
+      "rmse": 173584.0907164963,
+      "r2": 0.6481495117624784,
+      "median_ae": 40935.96006003246
+    },
+    {
+      "segment": "Karachi Buy",
+      "city": "Karachi",
+      "purpose": "Buy",
+      "n_records": 304,
+      "mae": 23594201.857298,
+      "rmse": 59227688.90465833,
+      "r2": 0.8883949733000027,
+      "median_ae": 6678177.925591875
+    },
+    {
+      "segment": "Karachi Rent",
+      "city": "Karachi",
+      "purpose": "Rent",
+      "n_records": 205,
+      "mae": 125511.2251621847,
+      "rmse": 220320.98815587242,
+      "r2": 0.7998982124460792,
+      "median_ae": 57264.276246210735
+    }
+  ],
+  "location_generalization_cv": {
+    "Buy__grouped_by_city_location": {
+      "mae": 29443163.56297478,
+      "rmse": 71055539.94161376,
+      "r2": 0.6679193112778933,
+      "median_ae": 9364259.312983003
+    },
+    "Buy__grouped_by_city_neighbourhood": {
+      "mae": 37521084.95811237,
+      "rmse": 88321362.61067279,
+      "r2": 0.4869268893687687,
+      "median_ae": 11220335.240886703
+    },
+    "Rent__grouped_by_city_location": {
+      "mae": 143296.28002656854,
+      "rmse": 335647.3452983009,
+      "r2": 0.6175935994831763,
+      "median_ae": 56322.59871729776
+    },
+    "Rent__grouped_by_city_neighbourhood": {
+      "mae": 199747.43677744843,
+      "rmse": 431286.14757992775,
+      "r2": 0.36862157403350815,
+      "median_ae": 85153.44702552925
+    }
+  },
+  "error_analysis": {
+    "bias_by_segment": [
+      {
+        "segment": "Karachi Buy",
+        "n": 304,
+        "overpredict_pct": 50.0,
+        "mean_signed_error": -6922436.803595527,
+        "median_signed_error": 36535.22189186886,
+        "median_abs_pct_error": 10.632371834608195
+      },
+      {
+        "segment": "Karachi Rent",
+        "n": 205,
+        "overpredict_pct": 47.3170731707317,
+        "mean_signed_error": -38841.11244772755,
+        "median_signed_error": -6974.977845433197,
+        "median_abs_pct_error": 14.670240845462507
+      },
+      {
+        "segment": "Lahore Buy",
+        "n": 415,
+        "overpredict_pct": 49.1566265060241,
+        "mean_signed_error": -1764393.0030275118,
+        "median_signed_error": -330000.3416710645,
+        "median_abs_pct_error": 13.805955966505874
+      },
+      {
+        "segment": "Lahore Rent",
+        "n": 198,
+        "overpredict_pct": 56.060606060606055,
+        "mean_signed_error": -19411.100746991866,
+        "median_signed_error": 5930.835152659762,
+        "median_abs_pct_error": 16.500829668629766
+      }
+    ],
+    "by_size_purpose": [
+      {
+        "purpose": "Buy",
+        "size_bucket": "<=5.5 Marla",
+        "n": 229,
+        "bias_mean_err": -190262.36819742352,
+        "median_pct_error": 0.11225763513724314,
+        "mae": 3562967.216894989,
+        "rmse": 5024797.850300984,
+        "r2": 0.7427009115115912,
+        "median_ae": 2710892.9784328826
+      },
+      {
+        "purpose": "Buy",
+        "size_bucket": "5.5-10.5 Marla",
+        "n": 207,
+        "bias_mean_err": -709588.3570133782,
+        "median_pct_error": 0.10675209172893978,
+        "mae": 7788036.000334719,
+        "rmse": 13714027.671886485,
+        "r2": 0.6887244098783598,
+        "median_ae": 4618906.1112860665
+      },
+      {
+        "purpose": "Buy",
+        "size_bucket": "10.5-20.5 Marla",
+        "n": 220,
+        "bias_mean_err": 1278139.6461020093,
+        "median_pct_error": 0.13994311364439455,
+        "mae": 21034357.194963876,
+        "rmse": 31415426.29057793,
+        "r2": 0.7485082171186865,
+        "median_ae": 14917813.399043024
+      },
+      {
+        "purpose": "Buy",
+        "size_bucket": ">20.5 Marla",
+        "n": 63,
+        "bias_mean_err": -46466344.991633646,
+        "median_pct_error": 0.19177060301814322,
+        "mae": 89988070.65806197,
+        "rmse": 136427736.80118585,
+        "r2": 0.769469763785852,
+        "median_ae": 39961369.82309413
+      },
+      {
+        "purpose": "Rent",
+        "size_bucket": "<=5.5 Marla",
+        "n": 76,
+        "bias_mean_err": -8927.345170434723,
+        "median_pct_error": 0.11265704034837432,
+        "mae": 27713.862796294063,
+        "rmse": 43328.66938187556,
+        "r2": 0.7254763995716469,
+        "median_ae": 12920.08962558676
+      },
+      {
+        "purpose": "Rent",
+        "size_bucket": "5.5-10.5 Marla",
+        "n": 97,
+        "bias_mean_err": -15274.409709587535,
+        "median_pct_error": 0.14549206494590397,
+        "mae": 48325.49777509236,
+        "rmse": 70424.56456157698,
+        "r2": 0.7347527751920528,
+        "median_ae": 28454.203649552946
+      },
+      {
+        "purpose": "Rent",
+        "size_bucket": "10.5-20.5 Marla",
+        "n": 172,
+        "bias_mean_err": -30754.758752121103,
+        "median_pct_error": 0.15509613514700069,
+        "mae": 101447.52812868597,
+        "rmse": 158305.64208707272,
+        "r2": 0.6281003945479445,
+        "median_ae": 59097.580947057606
+      },
+      {
+        "purpose": "Rent",
+        "size_bucket": ">20.5 Marla",
+        "n": 58,
+        "bias_mean_err": -75101.92275070136,
+        "median_pct_error": 0.224493107978276,
+        "mae": 313891.02587122744,
+        "rmse": 435153.5380950884,
+        "r2": 0.4453633147648416,
+        "median_ae": 211512.73558368708
+      }
+    ],
+    "by_price_tier": [
+      {
+        "purpose": "Buy",
+        "price_tier": "Q1 (Lowest)",
+        "n": 183,
+        "bias_mean_err": 1779481.3321112134,
+        "median_pct_error": 0.10916921645360358,
+        "mae": 3437441.8819468906,
+        "rmse": 5267991.886767003,
+        "r2": -0.12412089606509924,
+        "median_ae": 2079178.83659615
+      },
+      {
+        "purpose": "Buy",
+        "price_tier": "Q2",
+        "n": 178,
+        "bias_mean_err": 1612624.5516203137,
+        "median_pct_error": 0.11374811753205896,
+        "mae": 5839260.26416495,
+        "rmse": 9621084.33962387,
+        "r2": -1.3010030829199426,
+        "median_ae": 3689443.9660778027
+      },
+      {
+        "purpose": "Buy",
+        "price_tier": "Q3",
+        "n": 181,
+        "bias_mean_err": 3166743.760813486,
+        "median_pct_error": 0.13141328178465195,
+        "mae": 12818447.794434864,
+        "rmse": 17918521.06317815,
+        "r2": -0.849765363837085,
+        "median_ae": 8906149.231735125
+      },
+      {
+        "purpose": "Buy",
+        "price_tier": "Q4 (Highest)",
+        "n": 177,
+        "bias_mean_err": -22726083.385432016,
+        "median_pct_error": 0.14263034560343107,
+        "mae": 49357461.79027029,
+        "rmse": 87487125.67108321,
+        "r2": 0.8085176116316881,
+        "median_ae": 25980157.314918727
+      },
+      {
+        "purpose": "Rent",
+        "price_tier": "Q1 (Lowest)",
+        "n": 102,
+        "bias_mean_err": 18760.627126359686,
+        "median_pct_error": 0.09279026975228127,
+        "mae": 27935.302423962512,
+        "rmse": 62657.981216532666,
+        "r2": -2.439388706663045,
+        "median_ae": 10376.574770373307
+      },
+      {
+        "purpose": "Rent",
+        "price_tier": "Q2",
+        "n": 101,
+        "bias_mean_err": 12921.429110522877,
+        "median_pct_error": 0.13314428384589613,
+        "mae": 52782.97306469556,
+        "rmse": 76794.52281191539,
+        "r2": -1.6858583370045719,
+        "median_ae": 32735.714612828393
+      },
+      {
+        "purpose": "Rent",
+        "price_tier": "Q3",
+        "n": 101,
+        "bias_mean_err": 2836.3514026499183,
+        "median_pct_error": 0.1436157500725845,
+        "mae": 78273.93432683052,
+        "rmse": 110230.77750319267,
+        "r2": -1.9073322278608318,
+        "median_ae": 56902.82503376843
+      },
+      {
+        "purpose": "Rent",
+        "price_tier": "Q4 (Highest)",
+        "n": 99,
+        "bias_mean_err": -154656.01816573413,
+        "median_pct_error": 0.23469097267517958,
+        "mae": 266286.18890484015,
+        "rmse": 371913.88512349606,
+        "r2": 0.410779159673622,
+        "median_ae": 183937.02314745076
+      }
+    ],
+    "worst_cases": {
+      "Buy": [
+        {
+          "listing_id": 54967441,
+          "city": "Karachi",
+          "location": "Amir Khusro, Karachi",
+          "size_marla": 66.12,
+          "beds": 9,
+          "baths": 6,
+          "actual_pkr": 850000000.0,
+          "predicted_pkr": 306316094.23065627,
+          "signed_error_pkr": -543683905.7693437,
+          "abs_pct_error": 64.0,
+          "title": "Bungalow For Sale"
+        },
+        {
+          "listing_id": 53959580,
+          "city": "Karachi",
+          "location": "DHA Phase 8, DHA Defence",
+          "size_marla": 132.23,
+          "beds": 10,
+          "baths": 6,
+          "actual_pkr": 2000000000.0,
+          "predicted_pkr": 1577327843.5535352,
+          "signed_error_pkr": -422672156.4464648,
+          "abs_pct_error": 21.1,
+          "title": "Dha Phase 8 2000 Sq Yard Bungalow+ 2000 Sq Yard Plot Total Area 4000 Sq Yard West Open Top"
+        },
+        {
+          "listing_id": 54602611,
+          "city": "Karachi",
+          "location": "DHA Phase 8, DHA Defence",
+          "size_marla": 33.06,
+          "beds": 6,
+          "baths": 6,
+          "actual_pkr": 800000000.0,
+          "predicted_pkr": 529023477.08705646,
+          "signed_error_pkr": -270976522.91294354,
+          "abs_pct_error": 33.9,
+          "title": "Prime Location 1000 Square Yards House For Sale In DHA Phase 8"
+        },
+        {
+          "listing_id": 54826773,
+          "city": "Lahore",
+          "location": "DHA Phase 6 - Block D, DHA Phase 6",
+          "size_marla": 40.0,
+          "beds": 6,
+          "baths": 7,
+          "actual_pkr": 500000000.0,
+          "predicted_pkr": 250881985.9417745,
+          "signed_error_pkr": -249118014.0582255,
+          "abs_pct_error": 49.8,
+          "title": "2 KANAL BRAND NEW MAZHAR DESIGN ULTRA MODERN FULLY FURNISHED LUXURY VILLA WITH SWIMMING PO"
+        },
+        {
+          "listing_id": 54735631,
+          "city": "Karachi",
+          "location": "DHA Phase 8, DHA Defence",
+          "size_marla": 33.06,
+          "beds": 6,
+          "baths": 7,
+          "actual_pkr": 750000000.0,
+          "predicted_pkr": 519691864.993789,
+          "signed_error_pkr": -230308135.00621098,
+          "abs_pct_error": 30.7,
+          "title": "House For Sale In Rs. 700000000"
+        }
+      ],
+      "Rent": [
+        {
+          "listing_id": 54633112,
+          "city": "Karachi",
+          "location": "DHA Phase 5, DHA Defence",
+          "size_marla": 66.12,
+          "beds": 11,
+          "baths": 7,
+          "actual_pkr": 1200000.0,
+          "predicted_pkr": 2768213.617586401,
+          "signed_error_pkr": 1568213.6175864008,
+          "abs_pct_error": 130.7,
+          "title": "25 Room House For Rent Ideal For Guest House, Embassy,"
+        },
+        {
+          "listing_id": 54944912,
+          "city": "Lahore",
+          "location": "Gulberg, Lahore",
+          "size_marla": 80.0,
+          "beds": 10,
+          "baths": 6,
+          "actual_pkr": 2500000.0,
+          "predicted_pkr": 1277191.6584958257,
+          "signed_error_pkr": -1222808.3415041743,
+          "abs_pct_error": 48.9,
+          "title": "4-KANAL COMMERCIAL BUILDING, FOR RENT"
+        },
+        {
+          "listing_id": 54829895,
+          "city": "Lahore",
+          "location": "Garden Town, Lahore",
+          "size_marla": 80.0,
+          "beds": 7,
+          "baths": 6,
+          "actual_pkr": 1875000.0,
+          "predicted_pkr": 922752.9091734638,
+          "signed_error_pkr": -952247.0908265362,
+          "abs_pct_error": 50.8,
+          "title": "Garden Town 4 Kanal House For Silent Office Is Available On Rent."
+        },
+        {
+          "listing_id": 54563022,
+          "city": "Lahore",
+          "location": "Ferozepur Road, Lahore",
+          "size_marla": 80.0,
+          "beds": 8,
+          "baths": 6,
+          "actual_pkr": 1700000.0,
+          "predicted_pkr": 763108.9145016595,
+          "signed_error_pkr": -936891.0854983405,
+          "abs_pct_error": 55.1,
+          "title": "4 KANAL COMMERCIAL OFFICE USE HOUSE FOR RENT GULBERG GARDEN TOWN MOLDEL TOWN SHADMAN LAHOR"
+        },
+        {
+          "listing_id": 48302503,
+          "city": "Lahore",
+          "location": "Gulberg, Lahore",
+          "size_marla": 40.0,
+          "beds": 10,
+          "baths": 6,
+          "actual_pkr": 1500000.0,
+          "predicted_pkr": 750213.6971256128,
+          "signed_error_pkr": -749786.3028743872,
+          "abs_pct_error": 50.0,
+          "title": "State Of The Art 2 Kanal Commercial House For Rent In Gulberg"
+        }
+      ]
+    },
+    "highest_error_neighbourhoods": {
+      "Buy": [
+        {
+          "city": "Lahore",
+          "neighbourhood": "DHA Phase 6",
+          "n": 12,
+          "mae": 73958858.07664047,
+          "med_pct_err": 0.25238539405651894
+        },
+        {
+          "city": "Karachi",
+          "neighbourhood": "Gulshan-e-Iqbal",
+          "n": 9,
+          "mae": 35781216.6184986,
+          "med_pct_err": 0.22786872625008112
+        },
+        {
+          "city": "Lahore",
+          "neighbourhood": "Bahria Orchard",
+          "n": 8,
+          "mae": 3664360.516314348,
+          "med_pct_err": 0.22627186518560566
+        },
+        {
+          "city": "Lahore",
+          "neighbourhood": "DHA Phase 5",
+          "n": 5,
+          "mae": 34097620.20639518,
+          "med_pct_err": 0.20738446357715962
+        },
+        {
+          "city": "Karachi",
+          "neighbourhood": "North Karachi",
+          "n": 7,
+          "mae": 7503637.449418614,
+          "med_pct_err": 0.20686799378562262
+        },
+        {
+          "city": "Karachi",
+          "neighbourhood": "Gulistan-e-Jauhar",
+          "n": 14,
+          "mae": 23350349.10267504,
+          "med_pct_err": 0.20285183867201373
+        }
+      ],
+      "Rent": [
+        {
+          "city": "Lahore",
+          "neighbourhood": "DHA Phase 7",
+          "n": 6,
+          "mae": 156554.8729251224,
+          "med_pct_err": 0.34578177888174677
+        },
+        {
+          "city": "Lahore",
+          "neighbourhood": "DHA Phase 8",
+          "n": 8,
+          "mae": 101086.75774542242,
+          "med_pct_err": 0.2716246275836559
+        },
+        {
+          "city": "Karachi",
+          "neighbourhood": "Gulshan-e-Iqbal",
+          "n": 8,
+          "mae": 120670.56686430823,
+          "med_pct_err": 0.2532207321966351
+        },
+        {
+          "city": "Lahore",
+          "neighbourhood": "DHA Defence",
+          "n": 71,
+          "mae": 86679.27407571716,
+          "med_pct_err": 0.24197307021666867
+        },
+        {
+          "city": "Karachi",
+          "neighbourhood": "Jamshed Town",
+          "n": 5,
+          "mae": 133480.99927293358,
+          "med_pct_err": 0.23843471733316687
+        },
+        {
+          "city": "Karachi",
+          "neighbourhood": "PECHS",
+          "n": 16,
+          "mae": 228453.44935994144,
+          "med_pct_err": 0.21445952954234387
+        }
+      ]
+    }
+  },
+  "permutation_importance": {
+    "Buy": [
+      {
+        "feature": "size_sqft",
+        "mae_increase_mean": 35652380.89238329,
+        "mae_increase_std": 1365051.0160366828
+      },
+      {
+        "feature": "city",
+        "mae_increase_mean": 18163414.400883578,
+        "mae_increase_std": 1156965.1724993833
+      },
+      {
+        "feature": "location",
+        "mae_increase_mean": 5381471.252933863,
+        "mae_increase_std": 462974.37276241573
+      },
+      {
+        "feature": "neighbourhood",
+        "mae_increase_mean": 4798301.268412406,
+        "mae_increase_std": 493256.53740932053
+      },
+      {
+        "feature": "sub_location",
+        "mae_increase_mean": 3438518.3183540246,
+        "mae_increase_std": 327574.1971775369
+      },
+      {
+        "feature": "baths",
+        "mae_increase_mean": 1979945.4504557024,
+        "mae_increase_std": 346298.9427477734
+      },
+      {
+        "feature": "beds",
+        "mae_increase_mean": 1619806.820728682,
+        "mae_increase_std": 193106.51613000943
+      },
+      {
+        "feature": "purpose",
+        "mae_increase_mean": 1.3504177331924438e-08,
+        "mae_increase_std": 1.1320454795978235e-08
+      },
+      {
+        "feature": "property_type",
+        "mae_increase_mean": -2379.970630454365,
+        "mae_increase_std": 2277.079541728247
+      }
+    ],
+    "Rent": [
+      {
+        "feature": "size_sqft",
+        "mae_increase_mean": 108983.36791263381,
+        "mae_increase_std": 5146.7032234886265
+      },
+      {
+        "feature": "city",
+        "mae_increase_mean": 59969.54931858201,
+        "mae_increase_std": 6021.370933430308
+      },
+      {
+        "feature": "beds",
+        "mae_increase_mean": 23504.132632655535,
+        "mae_increase_std": 3483.3150853038633
+      },
+      {
+        "feature": "location",
+        "mae_increase_mean": 19481.252605533657,
+        "mae_increase_std": 3509.751637825913
+      },
+      {
+        "feature": "neighbourhood",
+        "mae_increase_mean": 13665.092801332652,
+        "mae_increase_std": 2338.252884892658
+      },
+      {
+        "feature": "sub_location",
+        "mae_increase_mean": 10416.642138603787,
+        "mae_increase_std": 1902.9432900779793
+      },
+      {
+        "feature": "baths",
+        "mae_increase_mean": 5409.56539983551,
+        "mae_increase_std": 2310.3867837280536
+      },
+      {
+        "feature": "purpose",
+        "mae_increase_mean": 5.275069270282984e-11,
+        "mae_increase_std": 5.141662413771908e-11
+      },
+      {
+        "feature": "property_type",
+        "mae_increase_mean": 5.275069270282984e-11,
+        "mae_increase_std": 6.382035205333099e-11
+      }
+    ]
+  },
+  "uncertainty_bands": {
+    "Lahore Buy": {
+      "median_rel_error": 0.1397,
+      "p75_rel_error": 0.2516,
+      "p90_rel_error": 0.4291
+    },
+    "Lahore Rent": {
+      "median_rel_error": 0.1523,
+      "p75_rel_error": 0.2969,
+      "p90_rel_error": 0.5052
+    },
+    "Karachi Buy": {
+      "median_rel_error": 0.1042,
+      "p75_rel_error": 0.2118,
+      "p90_rel_error": 0.4177
+    },
+    "Karachi Rent": {
+      "median_rel_error": 0.1506,
+      "p75_rel_error": 0.32,
+      "p90_rel_error": 0.5386
+    }
+  }
+}

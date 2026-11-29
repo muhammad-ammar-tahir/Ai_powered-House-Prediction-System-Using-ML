@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Details — PropertyAI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-teal-400 font-bold text-lg">P</span>
+        <span class="font-bold text-slate-900 tracking-tight text-lg">PropertyAI</span>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="index.html" class="nav-link hover:text-slate-900">Home</a>
+        <a href="search.html" class="nav-link hover:text-slate-900">Find Properties</a>
+        <a href="predict.html" class="nav-link hover:text-slate-900">AI Price Predictor</a>
+      </div>
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm">
+      <a href="index.html" class="block py-1.5 text-slate-700">Home</a>
+      <a href="search.html" class="block py-1.5 text-slate-700">Find Properties</a>
+      <a href="predict.html" class="block py-1.5 text-slate-700">AI Price Predictor</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
+    <div class="mb-5">
+      <a href="search.html" class="text-xs font-semibold text-teal-700 hover:text-teal-800">← Back to Property Search</a>
+    </div>
+
+    <div id="detail-container">
+      <div class="h-96 rounded-2xl skeleton-shimmer"></div>
+    </div>
+
+    <section id="similar-section" class="hidden mt-12">
+      <h2 class="text-xl font-bold text-slate-900 mb-4">Similar Actual Properties</h2>
+      <div id="similar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+  </main>
+
+  <footer class="mt-auto bg-white border-t border-slate-200 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>PropertyAI · Listing Snapshot Detail</p>
+      <p>Historical Zameen.com snapshot (Nov 2026) — original images are not included in dataset.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/property.js"></script>
+</body>
+</html>

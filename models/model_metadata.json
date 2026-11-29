@@ -1,0 +1,140 @@
+{
+  "project": "PropertyAI",
+  "trained_at_utc": "2026-11-28T18:47:59.405078+00:00",
+  "dataset_version": "property_dataset_lahore_karachi.csv (5,643 rows, scraped 2026-11-21 to 2026-11-27)",
+  "selected_architecture": "Architecture A \u2014 Separate Buy & Rent Pipelines with City-Conditioned Hierarchical Location Encoding",
+  "models": {
+    "Buy": {
+      "algorithm": "ExtraTrees",
+      "artifact_path": "models/buy_model.joblib",
+      "target_transform": "log1p / expm1",
+      "hyperparameters": {
+        "n_estimators": 300,
+        "min_samples_leaf": 2,
+        "max_features": 0.6,
+        "max_depth": 18
+      },
+      "train_samples": 2880,
+      "test_samples": 719,
+      "cv_mae_pkr": 20932012.76192682,
+      "test_metrics": {
+        "mae": 17697983.281068422,
+        "rmse": 44665764.87806789,
+        "r2": 0.8806331878828417,
+        "median_ae": 5860430.576835407
+      }
+    },
+    "Rent": {
+      "algorithm": "ExtraTrees",
+      "artifact_path": "models/rent_model.joblib",
+      "target_transform": "log1p / expm1",
+      "hyperparameters": {
+        "n_estimators": 300,
+        "min_samples_leaf": 5,
+        "max_features": 0.6,
+        "max_depth": 14
+      },
+      "train_samples": 1641,
+      "test_samples": 403,
+      "cv_mae_pkr": 117341.02969300591,
+      "test_metrics": {
+        "mae": 105331.21884706573,
+        "rmse": 198736.6968276296,
+        "r2": 0.7835103444033638,
+        "median_ae": 49355.141191898845
+      }
+    }
+  },
+  "input_features": [
+    "city",
+    "purpose",
+    "location",
+    "neighbourhood",
+    "sub_location",
+    "beds",
+    "baths",
+    "size_sqft",
+    "property_type"
+  ],
+  "target_variable": "price_pkr",
+  "split_strategy": "Segment-stratified GroupShuffleSplit (80/20) by dedup_group_id (0 duplicate-group leakage)",
+  "total_train_samples": 4521,
+  "total_test_samples": 1122,
+  "overall_test_metrics": {
+    "mae": 11379053.886170732,
+    "rmse": 35755693.16309552,
+    "r2": 0.8967521504193195,
+    "median_ae": 1856128.5260239467
+  },
+  "city_purpose_test_metrics": [
+    {
+      "segment": "Lahore Buy",
+      "city": "Lahore",
+      "purpose": "Buy",
+      "n_records": 415,
+      "mae": 13378825.577035189,
+      "rmse": 29779088.262425866,
+      "r2": 0.7988984777190581,
+      "median_ae": 5474588.308455543
+    },
+    {
+      "segment": "Lahore Rent",
+      "city": "Lahore",
+      "purpose": "Rent",
+      "n_records": 198,
+      "mae": 84437.77796525063,
+      "rmse": 173584.0907164963,
+      "r2": 0.6481495117624784,
+      "median_ae": 40935.96006003246
+    },
+    {
+      "segment": "Karachi Buy",
+      "city": "Karachi",
+      "purpose": "Buy",
+      "n_records": 304,
+      "mae": 23594201.857298,
+      "rmse": 59227688.90465833,
+      "r2": 0.8883949733000027,
+      "median_ae": 6678177.925591875
+    },
+    {
+      "segment": "Karachi Rent",
+      "city": "Karachi",
+      "purpose": "Rent",
+      "n_records": 205,
+      "mae": 125511.2251621847,
+      "rmse": 220320.98815587242,
+      "r2": 0.7998982124460792,
+      "median_ae": 57264.276246210735
+    }
+  ],
+  "uncertainty_bands_by_segment": {
+    "Lahore Buy": {
+      "median_rel_error": 0.1397,
+      "p75_rel_error": 0.2516,
+      "p90_rel_error": 0.4291
+    },
+    "Lahore Rent": {
+      "median_rel_error": 0.1523,
+      "p75_rel_error": 0.2969,
+      "p90_rel_error": 0.5052
+    },
+    "Karachi Buy": {
+      "median_rel_error": 0.1042,
+      "p75_rel_error": 0.2118,
+      "p90_rel_error": 0.4177
+    },
+    "Karachi Rent": {
+      "median_rel_error": 0.1506,
+      "p75_rel_error": 0.32,
+      "p90_rel_error": 0.5386
+    }
+  },
+  "limitations": [
+    "Trained on historical asking prices from Zameen.com (Nov 2026), not verified final transaction prices.",
+    "Supports Houses in Lahore and Karachi only; apartments, plots, and commercial properties are unsupported.",
+    "Rental listings occasionally mix whole houses, portions, and commercial-use bungalows, creating higher error variance in Rent (especially Karachi Rent).",
+    "Unseen fine-grained locations fall back to neighbourhood and city priors, widening prediction error.",
+    "Estimates are statistical approximations, not guaranteed market valuations or formal appraisals."
+  ]
+}

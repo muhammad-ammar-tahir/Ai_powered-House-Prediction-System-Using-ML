@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Property Price Predictor — PropertyAI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-teal-400 font-bold text-lg">P</span>
+        <span class="font-bold text-slate-900 tracking-tight text-lg">PropertyAI</span>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="index.html" class="nav-link hover:text-slate-900">Home</a>
+        <a href="search.html" class="nav-link hover:text-slate-900">Find Properties</a>
+        <a href="predict.html" class="nav-link active">AI Price Predictor</a>
+      </div>
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm">
+      <a href="index.html" class="block py-1.5 text-slate-700">Home</a>
+      <a href="search.html" class="block py-1.5 text-slate-700">Find Properties</a>
+      <a href="predict.html" class="block py-1.5 font-semibold text-teal-700">AI Price Predictor</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
+    <div class="mb-6">
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">AI House Price Predictor</h1>
+      <p class="mt-1 text-sm text-slate-600">Estimate asking prices for Houses in Lahore and Karachi using our trained Buy &amp; Rent ML pipelines, paired with real comparable listings.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Prediction Form -->
+      <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <form id="predict-form" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="purpose" class="block text-xs font-semibold text-slate-700 mb-1">Purpose *</label>
+              <select id="purpose" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500">
+                <option value="Buy">Buy (Sale Price)</option>
+                <option value="Rent">Rent (Monthly)</option>
+              </select>
+            </div>
+            <div>
+              <label for="city" class="block text-xs font-semibold text-slate-700 mb-1">City *</label>
+              <select id="city" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500">
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="neighbourhood" class="block text-xs font-semibold text-slate-700 mb-1">Neighbourhood *</label>
+            <select id="neighbourhood" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500">
+              <option value="">Loading neighbourhoods...</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="location" class="block text-xs font-semibold text-slate-700 mb-1">Specific Location / Sub-location (Optional)</label>
+            <select id="location" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500">
+              <option value="">Use Neighbourhood Average</option>
+            </select>
+            <p class="mt-1 text-[11px] text-slate-500">Unseen or new sub-blocks automatically fall back to neighbourhood &amp; city priors.</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="col-span-2">
+              <label for="area_value" class="block text-xs font-semibold text-slate-700 mb-1">Property Area *</label>
+              <input id="area_value" type="number" required min="1" step="0.1" value="10" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div>
+              <label for="area_unit" class="block text-xs font-semibold text-slate-700 mb-1">Unit *</label>
+              <select id="area_unit" class="w-full rounded-lg border border-slate-300 px-2 py-2 text-sm focus:ring-2 focus:ring-teal-500">
+                <option value="Marla">Marla</option>
+                <option value="Kanal">Kanal</option>
+                <option value="Sq. Ft.">Sq. Ft.</option>
+                <option value="Sq. Yd.">Sq. Yd.</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="beds" class="block text-xs font-semibold text-slate-700 mb-1">Bedrooms</label>
+              <select id="beds" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <option value="3">3 Bedrooms</option>
+                <option value="4" selected>4 Bedrooms</option>
+                <option value="5">5 Bedrooms</option>
+                <option value="6">6 Bedrooms</option>
+                <option value="1">1 Bedroom</option>
+                <option value="2">2 Bedrooms</option>
+                <option value="7">7 Bedrooms</option>
+                <option value="8">8 Bedrooms</option>
+                <option value="9">9+ Bedrooms</option>
+              </select>
+            </div>
+            <div>
+              <label for="baths" class="block text-xs font-semibold text-slate-700 mb-1">Bathrooms</label>
+              <select id="baths" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <option value="3">3 Bathrooms</option>
+                <option value="4" selected>4 Bathrooms</option>
+                <option value="5">5 Bathrooms</option>
+                <option value="6">6 Bathrooms</option>
+                <option value="1">1 Bathroom</option>
+                <option value="2">2 Bathrooms</option>
+                <option value="7">7 Bathrooms</option>
+                <option value="8">8+ Bathrooms</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-600">
+            Property Type: <strong class="text-slate-900">House</strong> (only supported category in dataset)
+          </div>
+
+          <div id="predict-error" class="hidden rounded-lg bg-rose-50 border border-rose-200 p-3 text-xs text-rose-700"></div>
+
+          <button id="predict-btn" type="submit" class="w-full py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+            <span id="predict-btn-text">Predict House Price</span>
+            <svg id="predict-spinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Prediction Output & Comparables -->
+      <div class="lg:col-span-7 space-y-6">
+        <div id="predict-empty" class="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center">
+          <div class="mx-auto h-12 w-12 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-xl">₨</div>
+          <h2 class="mt-4 text-lg font-bold text-slate-900">Ready to Estimate</h2>
+          <p class="mt-1 text-sm text-slate-600 max-w-md mx-auto">Enter property details on the left and submit to generate an AI estimate in PKR (Lakh &amp; Crore) alongside comparable actual listings.</p>
+        </div>
+
+        <div id="predict-result" class="hidden space-y-6 fade-in">
+          <!-- Price Summary Card -->
+          <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">AI Estimated Asking Price (Not an Actual Listing)</span>
+              <span id="res-status-badge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"></span>
+            </div>
+            <div class="mt-3 flex flex-wrap items-baseline gap-3">
+              <div id="res-formatted-price" class="text-3xl sm:text-4xl font-extrabold tracking-tight"></div>
+              <div id="res-exact-pkr" class="text-sm text-slate-300"></div>
+            </div>
+            <div class="mt-4 grid sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                <div class="text-slate-400">Typical Empirical Error Band (P50)</div>
+                <div id="res-range" class="mt-1 font-semibold text-white"></div>
+              </div>
+              <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                <div class="text-slate-400">Model Pipeline Used</div>
+                <div id="res-model" class="mt-1 font-semibold text-white"></div>
+              </div>
+            </div>
+            <div id="res-disclaimer" class="mt-4 text-xs text-slate-300 border-t border-slate-700 pt-3 leading-relaxed"></div>
+          </div>
+
+          <!-- Limitations Card -->
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-amber-900">Prediction Limitations</h3>
+            <ul id="res-limitations" class="mt-2 space-y-1 text-xs text-amber-900/90 list-disc pl-5"></ul>
+          </div>
+
+          <!-- Comparable Listings -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Actual Comparable Listings</h3>
+                <p class="text-xs text-slate-600">Real Zameen.com snapshot records matched by area, location, rooms, and price proximity.</p>
+              </div>
+            </div>
+            <div id="comparables-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-auto bg-white border-t border-slate-200 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>PropertyAI · AI Price Predictor</p>
+      <p>Estimates are statistical approximations based on historical Zameen.com asking prices (Nov 2026).</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/predict.js"></script>
+</body>
+</html>
