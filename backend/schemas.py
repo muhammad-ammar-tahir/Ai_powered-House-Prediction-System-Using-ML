@@ -1,4 +1,6 @@
-"""Pydantic request and response schemas for PropertyAI API."""
+"""
+Pydantic request and response schemas for PropertyAI API.
+"""
 
 from __future__ import annotations
 

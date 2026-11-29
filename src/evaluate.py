@@ -1,4 +1,6 @@
-"""Stage 5 Evaluation, City-Purpose Breakdown, Generalization & Error Analysis."""
+"""
+Stage 5 Evaluation, City-Purpose Breakdown, Generalization & Error Analysis.
+"""
 
 from __future__ import annotations
 

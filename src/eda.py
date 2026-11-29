@@ -1,7 +1,9 @@
-"""Stage 2 Exploratory Data Analysis (EDA) & Visualization Generator.
+"""
+Stage 2 Exploratory Data Analysis (EDA) & Visualization Generator.
 
 Generates the 15 required charts in reports/figures/ and prints quantitative
 segment, correlation, outlier, and location-level statistics for documentation.
+
 """
 
 from __future__ import annotations

@@ -1,4 +1,6 @@
-"""Automated Frontend Asset, Serving & Structure Tests for PropertyAI."""
+"""
+Automated Frontend Asset, Serving & Structure Tests for PropertyAI.
+"""
 
 from __future__ import annotations
 

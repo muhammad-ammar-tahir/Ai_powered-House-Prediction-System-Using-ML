@@ -3,6 +3,7 @@
 Loads serialized joblib pipelines (`buy_model.joblib`, `rent_model.joblib`)
 and `model_metadata.json`, validates inputs, executes predictions, formats
 PKR values in Lakh/Crore, and computes empirical segment uncertainty bands.
+
 """
 
 from __future__ import annotations

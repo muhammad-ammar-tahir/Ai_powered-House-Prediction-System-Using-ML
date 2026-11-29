@@ -1,4 +1,6 @@
-"""Backend application configuration."""
+"""
+Backend application configuration.
+"""
 
 from __future__ import annotations
 

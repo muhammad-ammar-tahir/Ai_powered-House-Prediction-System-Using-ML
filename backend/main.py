@@ -1,4 +1,6 @@
-"""FastAPI entrypoint for PropertyAI."""
+"""
+FastAPI entrypoint for PropertyAI.
+"""
 
 from __future__ import annotations
 

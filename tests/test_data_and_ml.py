@@ -1,4 +1,6 @@
-"""Automated Data & ML Pipeline Tests for PropertyAI."""
+"""
+Automated Data & ML Pipeline Tests for PropertyAI.
+"""
 
 from __future__ import annotations
 

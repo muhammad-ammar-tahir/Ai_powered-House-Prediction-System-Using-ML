@@ -1,7 +1,9 @@
-"""Stage 1 Dataset Audit script for property_dataset_lahore_karachi.csv.
+"""
+Stage 1 Dataset Audit script for property_dataset_lahore_karachi.csv.
 
 Independently verifies dimensions, schema, missingness, duplicates,
 distributions, location hierarchy, price/area consistency, and segment behavior.
+
 """
 
 from __future__ import annotations
@@ -28,7 +30,9 @@ def resolve_dataset_path() -> Path:
 
 
 def parse_price_text_to_pkr(val: object) -> float | None:
+
     """Parse human-readable Zameen price strings (e.g. '4.25 Crore', '85 Lakh', '1.5 Lac', '65 Thousand')."""
+    
     if pd.isna(val):
         return None
     s = str(val).strip().replace(",", "")

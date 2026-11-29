@@ -1,4 +1,7 @@
-"""Business services: dataset catalog, explainable search, recommendations & prediction."""
+"""
+Business services: dataset catalog, explainable search, recommendations & prediction.
+
+"""
 
 from __future__ import annotations
 

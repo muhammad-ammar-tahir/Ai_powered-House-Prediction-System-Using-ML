@@ -11,6 +11,7 @@ Provides:
 3. Frequency Encoder (`FrequencyEncoder`) fitted strictly on training data.
 4. Feature-set builders (`build_feature_pipeline`) supporting both OneHot baseline
    and engineered hierarchical representations across linear, tree, and boosting models.
+   
 """
 
 from __future__ import annotations
